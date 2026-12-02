@@ -1,3 +1,5 @@
+import { RETENTION_PATH } from "../src/lib/retention-calculator";
+
 const ORIGIN = "https://ritik-arora-marketing-portfolio.lovable.app";
 
 const escapeXml = (value: string) =>
@@ -25,7 +27,7 @@ export function sitemapXml(
     const modified = entry[1]?.match(/<lastmod>(.*?)<\/lastmod>/)?.[1];
     if (location && modified) previousDates.set(location, modified);
   }
-  const paths = ["/", "/thoughts", ...slugs.map((slug) => `/thoughts/${encodeURIComponent(slug)}`)];
+  const paths = ["/", "/thoughts", RETENTION_PATH, ...slugs.map((slug) => `/thoughts/${encodeURIComponent(slug)}`)];
   for (const [slug, date] of Object.entries(updated))
     previousDates.set(`${ORIGIN}/thoughts/${encodeURIComponent(slug)}`, date);
   const entries = [...new Set(paths)].map((path) => {

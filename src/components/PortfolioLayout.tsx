@@ -38,6 +38,9 @@ const PortfolioLayout = ({ children }: { children: React.ReactNode }) => {
             Ritik Arora<span>.</span>
           </Link>
           <div className="top-btns">
+            <Link className="btn btn-ghost" to="/tools/retention-calculator" aria-label="Retention and churn calculator">
+              Calculator
+            </Link>
             <Link className="btn btn-ghost" to="/thoughts">
               Thoughts
             </Link>

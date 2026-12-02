@@ -14,3 +14,4 @@
 - /rss.xml is RSS 2.0 served by `src/routes/rss[.]xml.ts` via `scripts/rss-xml.ts` from Thoughts; pubDate is the original `date` in RFC 822.
 - IndexNow key lives in src/lib/indexnow.ts with a matching public/<key>.txt; ping Bing after publish with scripts/indexnow-ping.ts (URL list shares the Thoughts source with the sitemap).
 - Formatting is Prettier with `.prettierrc` (printWidth 100) and `.prettierignore` excluding generated files; ESLint ignores the same generated files. Run `bun run format` before committing so lint shows only real issues.
+- Standalone calculators keep pure validation/math in a browser-safe library and UI in pages; this makes cohort assumptions testable without editing articles.

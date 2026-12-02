@@ -15,6 +15,7 @@ import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ThoughtsIndexRouteImport } from './routes/thoughts/index'
 import { Route as ThoughtsSlugRouteImport } from './routes/thoughts/$slug'
+import { Route as ToolsRetentionCalculatorRouteImport } from './routes/tools/retention-calculator'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,12 @@ const ThoughtsSlugRoute = ThoughtsSlugRouteImport.update({
   path: '/thoughts/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsRetentionCalculatorRoute =
+  ToolsRetentionCalculatorRouteImport.update({
+    id: '/tools/retention-calculator',
+    path: '/tools/retention-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -53,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/thoughts/$slug': typeof ThoughtsSlugRoute
+  '/tools/retention-calculator': typeof ToolsRetentionCalculatorRoute
   '/thoughts/': typeof ThoughtsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +69,7 @@ export interface FileRoutesByTo {
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/thoughts/$slug': typeof ThoughtsSlugRoute
+  '/tools/retention-calculator': typeof ToolsRetentionCalculatorRoute
   '/thoughts': typeof ThoughtsIndexRoute
 }
 export interface FileRoutesById {
@@ -70,6 +79,7 @@ export interface FileRoutesById {
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/thoughts/$slug': typeof ThoughtsSlugRoute
+  '/tools/retention-calculator': typeof ToolsRetentionCalculatorRoute
   '/thoughts/': typeof ThoughtsIndexRoute
 }
 export interface FileRouteTypes {
@@ -80,6 +90,7 @@ export interface FileRouteTypes {
     | '/rss.xml'
     | '/sitemap.xml'
     | '/thoughts/$slug'
+    | '/tools/retention-calculator'
     | '/thoughts/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -88,6 +99,7 @@ export interface FileRouteTypes {
     | '/rss.xml'
     | '/sitemap.xml'
     | '/thoughts/$slug'
+    | '/tools/retention-calculator'
     | '/thoughts'
   id:
     | '__root__'
@@ -96,6 +108,7 @@ export interface FileRouteTypes {
     | '/rss.xml'
     | '/sitemap.xml'
     | '/thoughts/$slug'
+    | '/tools/retention-calculator'
     | '/thoughts/'
   fileRoutesById: FileRoutesById
 }
@@ -105,6 +118,7 @@ export interface RootRouteChildren {
   RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ThoughtsSlugRoute: typeof ThoughtsSlugRoute
+  ToolsRetentionCalculatorRoute: typeof ToolsRetentionCalculatorRoute
   ThoughtsIndexRoute: typeof ThoughtsIndexRoute
 }
 
@@ -152,6 +166,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ThoughtsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/retention-calculator': {
+      id: '/tools/retention-calculator'
+      path: '/tools/retention-calculator'
+      fullPath: '/tools/retention-calculator'
+      preLoaderRoute: typeof ToolsRetentionCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -161,6 +182,7 @@ const rootRouteChildren: RootRouteChildren = {
   RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ThoughtsSlugRoute: ThoughtsSlugRoute,
+  ToolsRetentionCalculatorRoute: ToolsRetentionCalculatorRoute,
   ThoughtsIndexRoute: ThoughtsIndexRoute,
 }
 export const routeTree = rootRouteImport

@@ -2050,3 +2050,55 @@ li:target {
   font-size: 0.9rem;
   color: var(--slate);
 }
+
+/* Standalone customer-cohort calculator */
+.retention-page { padding-top: 110px; padding-bottom: 70px; }
+.retention-eyebrow { color: var(--indigo); font-size: 0.8rem; font-weight: 600; margin-bottom: 16px; }
+.retention-page h1 { font-size: 2.8rem; line-height: 1.18; font-weight: 700; letter-spacing: 0; }
+.retention-intro { max-width: 640px; margin: 18px 0 40px; color: var(--muted-foreground); }
+.retention-workspace { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.retention-inputs { padding: 30px 40px 30px 0; }
+.retention-section-heading { margin-bottom: 26px; }
+.retention-page h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; }
+.retention-section-heading > span { color: var(--muted-foreground); font-size: 0.8rem; }
+.retention-field { margin-bottom: 22px; }
+.retention-field label { display: flex; gap: 10px; align-items: center; font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; }
+.retention-symbol { color: var(--indigo); font-variant-numeric: tabular-nums; width: 18px; }
+.retention-field input { width: 100%; min-height: 52px; padding: 8px 14px; border: 1px solid var(--line); background: var(--paper); border-radius: 6px; font: inherit; font-size: 1.2rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.retention-field input:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; }
+.retention-field p { margin-top: 8px; font-size: 0.78rem; color: var(--muted-foreground); }
+.retention-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.retention-results { padding: 30px 0 30px 40px; border-left: 1px solid var(--line); min-height: 480px; }
+.retention-primary-result { display: flex; gap: 22px; align-items: center; margin: 32px 0; }
+.retention-ring { width: 120px; height: 120px; flex-shrink: 0; }
+.retention-ring circle { fill: none; stroke-width: 10px; }
+.retention-ring-track { stroke: var(--coral); }
+.retention-ring-value { stroke: var(--indigo); }
+.retention-result-label, .retention-result-detail { display: block; font-size: 0.8rem; color: var(--muted-foreground); }
+.retention-percent { display: block; font-size: 2.8rem; color: var(--indigo); font-variant-numeric: tabular-nums; }
+.retention-secondary-result { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--line); gap: 16px; }
+.retention-secondary-result strong { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.retention-totals { display: flex; gap: 32px; margin: 22px 0; }
+.retention-totals dt { color: var(--muted-foreground); font-size: 0.8rem; }
+.retention-totals dd { font-size: 1.4rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.retention-equation { font-size: 0.82rem; margin-bottom: 22px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.retention-empty { padding-top: 60px; }
+.retention-empty p, .retention-copy-error { color: var(--destructive); }
+.retention-empty span { display: block; font-size: 0.85rem; color: var(--muted-foreground); margin-top: 12px; }
+.retention-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding: 42px 0; }
+.retention-notes p { font-size: 0.9rem; line-height: 1.8; margin-bottom: 14px; }
+.retention-formula { color: var(--indigo); font-weight: 600; }
+.retention-reading { padding-top: 25px; border-top: 1px solid var(--line); }
+.retention-reading > div { display: flex; flex-direction: column; gap: 14px; }
+.retention-reading a { color: var(--indigo); font-size: 0.9rem; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .retention-page { padding-top: 95px; }
+  .retention-page h1 { font-size: 2rem; }
+  .retention-workspace, .retention-notes { grid-template-columns: 1fr; }
+  .retention-inputs { padding-right: 0; }
+  .retention-results { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+  .retention-notes { gap: 25px; }
+  .retention-primary-result { gap: 16px; }
+  .retention-ring { width: 90px; height: 90px; }
+  .retention-percent { font-size: 2.2rem; }
+}

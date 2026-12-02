@@ -1,3 +1,3 @@
 # Tasks
 
-- [ ] Later: interactive retention / LTV calculator inside articles (planned, not started)
+- [ ] Add and verify a standalone retention and churn calculator, with navigation and search metadata.
