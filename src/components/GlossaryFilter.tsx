@@ -17,6 +17,10 @@ export function GlossaryFilter() {
       if (ok) n++;
     }
     setShown(needle || formulas ? n : null);
+    return () => {
+      // React can reuse these list nodes for the next article; undo our DOM changes.
+      for (const li of items) li.hidden = false;
+    };
   }, [q, formulas]);
 
   return (
