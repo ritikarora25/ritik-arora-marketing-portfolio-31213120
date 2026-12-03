@@ -4,7 +4,9 @@ import { thoughts } from "@/data/thoughts";
 
 describe("Public sitemap", () => {
   it("includes the standalone retention calculator", () => {
-    expect(sitemapXml([], "")).toContain("<loc>https://ritik-arora-marketing-portfolio.lovable.app/tools/retention-calculator</loc>");
+    expect(sitemapXml([], "")).toContain(
+      "<loc>https://ritik-arora-marketing-portfolio.lovable.app/tools/retention-calculator</loc>",
+    );
   });
   it("includes the homepage and the Thoughts index", () => {
     const xml = sitemapXml([], "");

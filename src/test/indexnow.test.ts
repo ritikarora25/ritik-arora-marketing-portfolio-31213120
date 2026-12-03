@@ -8,7 +8,9 @@ describe("IndexNow", () => {
     const urls = indexNowPayload().urlList;
     expect(urls).toContain("https://ritik-arora-marketing-portfolio.lovable.app/");
     expect(urls).toContain("https://ritik-arora-marketing-portfolio.lovable.app/thoughts");
-    expect(urls).toContain("https://ritik-arora-marketing-portfolio.lovable.app/tools/retention-calculator");
+    expect(urls).toContain(
+      "https://ritik-arora-marketing-portfolio.lovable.app/tools/retention-calculator",
+    );
     for (const t of thoughts)
       expect(urls).toContain(
         `https://ritik-arora-marketing-portfolio.lovable.app/thoughts/${t.slug}`,

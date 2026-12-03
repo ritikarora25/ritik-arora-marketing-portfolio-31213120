@@ -14,9 +14,16 @@ export function calculateRetention(counts: CustomerCounts) {
     return { error: "New customers still active cannot exceed ending customers." } as const;
   const retained = end - acquired;
   if (retained > start)
-    return { error: "Retained customers cannot exceed starting customers. Check your cohort and counts." } as const;
+    return {
+      error: "Retained customers cannot exceed starting customers. Check your cohort and counts.",
+    } as const;
   const lost = start - retained;
-  return { retained, lost, retention: retained / start * 100, churn: lost / start * 100 } as const;
+  return {
+    retained,
+    lost,
+    retention: (retained / start) * 100,
+    churn: (lost / start) * 100,
+  } as const;
 }
 
 export const RETENTION_PATH = "/tools/retention-calculator";
