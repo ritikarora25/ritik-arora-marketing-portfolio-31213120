@@ -6,9 +6,9 @@ import { RETENTION_PATH } from "@/lib/retention-calculator";
 export const Route = createFileRoute("/tools/retention-calculator")({
   head: () => ({
     meta: pageMeta({
-      title: "Retention & Churn Rate Calculator — Ritik Arora",
+      title: "Free Customer Retention & Churn Rate Calculator | Ritik Arora",
       description:
-        "Calculate customer retention and churn rates from starting, new and ending customers. Free calculator with clear formulas and customer cohort validation.",
+        "Calculate customer retention and churn rates for any period. Enter starting, new and ending customer counts to see percentages, retained customers and formulas.",
       path: RETENTION_PATH,
     }).filter(
       (tag) =>
