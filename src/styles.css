@@ -2297,3 +2297,61 @@ li:target {
     font-size: 2.2rem;
   }
 }
+
+.retention-projection {
+  margin: 18px 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(21, 24, 51, 0.12);
+}
+.retention-projection h3 {
+  font-size: 0.95rem;
+  margin: 0 0 12px;
+}
+.retention-projection ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.retention-projection li {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) 92px;
+  align-items: center;
+  gap: 10px;
+}
+.retention-projection-label {
+  font-size: 0.85rem;
+  color: #3c3f52;
+}
+.retention-projection-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 107, 74, 0.18);
+  overflow: hidden;
+}
+.retention-projection-track span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #3d3fe0;
+  transition: width 0.3s ease;
+}
+.retention-projection-value {
+  text-align: right;
+  font-weight: 600;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+.retention-projection-value small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: #3c3f52;
+}
+.retention-projection p {
+  font-size: 0.8rem;
+  color: #3c3f52;
+  margin: 12px 0 0;
+}

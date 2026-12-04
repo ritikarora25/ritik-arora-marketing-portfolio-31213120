@@ -2,7 +2,11 @@ import { useState } from "react";
 import PortfolioLayout from "@/components/PortfolioLayout";
 import MagneticButton from "@/components/MagneticButton";
 import { Link } from "@/lib/router-compat";
-import { calculateRetention, type CustomerCounts } from "@/lib/retention-calculator";
+import {
+  calculateRetention,
+  projectRetention,
+  type CustomerCounts,
+} from "@/lib/retention-calculator";
 
 const example: CustomerCounts = { start: "1000", newCustomers: "200", end: "1100" };
 const fields = [
@@ -177,6 +181,31 @@ export default function RetentionCalculator() {
                   ({counts.end} − {counts.newCustomers}) ÷ {counts.start} × 100 ={" "}
                   {percent(result.retention)}
                 </p>
+                <div className="retention-projection">
+                  <h3>If this rate holds each month</h3>
+                  <ul aria-label="Projected share of starting customers still active">
+                    {projectRetention(Number(counts.start), result.retention).map((row) => (
+                      <li key={row.period}>
+                        <span className="retention-projection-label">
+                          {row.period === 12
+                            ? "1 year"
+                            : `${row.period} month${row.period > 1 ? "s" : ""}`}
+                        </span>
+                        <span className="retention-projection-track" aria-hidden="true">
+                          <span style={{ width: `${row.retention}%` }} />
+                        </span>
+                        <span className="retention-projection-value">
+                          {percent(row.retention)}
+                          <small>{row.customers.toLocaleString("en")} left</small>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p>
+                    Treats your result as a monthly rate and compounds it. Real cohorts usually drop
+                    fastest early, then flatten.
+                  </p>
+                </div>
                 <MagneticButton
                   as="button"
                   type="button"

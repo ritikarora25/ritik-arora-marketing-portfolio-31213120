@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateRetention } from "@/lib/retention-calculator";
+import { projectRetention, calculateRetention } from "@/lib/retention-calculator";
 
 describe("Customer retention and churn", () => {
   it("excludes new active customers from the starting cohort", () => {
@@ -36,5 +36,17 @@ describe("Customer retention and churn", () => {
     { start: "NaN", newCustomers: "0", end: "50" },
   ])("rejects invalid or inconsistent counts: %j", (counts) => {
     expect(calculateRetention(counts).error).toBeTruthy();
+  });
+});
+
+describe("projectRetention", () => {
+  it("compounds 90% period retention over 1, 3, 6 and 12 periods", () => {
+    const rows = projectRetention(1000, 90);
+    expect(rows.map((r) => r.customers)).toEqual([900, 729, 531, 282]);
+    expect(rows[3]?.retention).toBeCloseTo(28.243, 2);
+  });
+  it("keeps everyone at 100% and no one at 0%", () => {
+    expect(projectRetention(50, 100).every((r) => r.customers === 50)).toBe(true);
+    expect(projectRetention(50, 0).every((r) => r.customers === 0)).toBe(true);
   });
 });

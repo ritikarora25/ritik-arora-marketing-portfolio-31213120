@@ -27,3 +27,14 @@ export function calculateRetention(counts: CustomerCounts) {
 }
 
 export const RETENTION_PATH = "/tools/retention-calculator";
+
+export const PROJECTION_PERIODS = [1, 3, 6, 12] as const;
+
+/** Compounds one period's retention rate across later periods (constant-decay baseline). */
+export function projectRetention(start: number, retention: number, periods = PROJECTION_PERIODS) {
+  const rate = retention / 100;
+  return periods.map((period) => {
+    const share = rate ** period;
+    return { period, retention: share * 100, customers: Math.round(start * share) };
+  });
+}
