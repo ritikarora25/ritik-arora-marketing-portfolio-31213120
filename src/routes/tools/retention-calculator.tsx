@@ -34,6 +34,7 @@ export const Route = createFileRoute("/tools/retention-calculator")({
             },
             {
               "@type": "BreadcrumbList",
+              name: "Breadcrumbs",
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Ritik Arora", item: `${SITE}/` },
                 {

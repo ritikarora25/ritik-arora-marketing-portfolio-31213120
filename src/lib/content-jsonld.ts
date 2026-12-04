@@ -19,6 +19,7 @@ function breadcrumbs(items: { name: string; url: string }[], id: string) {
   return {
     "@type": "BreadcrumbList",
     "@id": id,
+    name: "Breadcrumbs",
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
