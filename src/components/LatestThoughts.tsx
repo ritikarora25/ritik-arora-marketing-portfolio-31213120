@@ -15,7 +15,7 @@ const LatestThoughts = () => {
         <h2 id="writing-h">Latest writing</h2>
         <span className="section-tag">
           Swipe ↕ · <Link to="/thoughts/marketing-glossary">Marketing terms glossary</Link> ·{" "}
-          <Link to="/thoughts">All thoughts →</Link>
+          <Link to="/thoughts">All notes →</Link>
         </span>
       </div>
       <ul

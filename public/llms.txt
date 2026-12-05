@@ -7,9 +7,12 @@ Ritik's work is organised around the growth funnel: Acquire, Activate, Engage, R
 ## Pages
 
 - [Home](https://ritik-arora-marketing-portfolio.lovable.app/): Experience across the five funnel stages, skills, achievements, education, and contact.
-- [Thoughts](https://ritik-arora-marketing-portfolio.lovable.app/thoughts): Field notes on CRM, lifecycle, retention and product marketing.
+- [Resources](https://ritik-arora-marketing-portfolio.lovable.app/resources): Marketing tools and notes.
+- [Tools](https://ritik-arora-marketing-portfolio.lovable.app/tools): Free marketing calculators.
+- [Retention & Churn Calculator](https://ritik-arora-marketing-portfolio.lovable.app/tools/retention-calculator): Customer rates and cohort projections.
+- [Notes on CRM, Retention & Growth](https://ritik-arora-marketing-portfolio.lovable.app/thoughts): Field notes on CRM, lifecycle, retention and product marketing. Existing Thoughts URLs are unchanged.
 
-## Thoughts
+## Notes
 
 - [What do your buyers know before talking to sales?](https://ritik-arora-marketing-portfolio.lovable.app/thoughts/what-does-a-product-marketer-do): B2B buyers research for about 124 days; the three questions they ask and how product marketing answers each.
 - [Growth marketing audit checklist](https://ritik-arora-marketing-portfolio.lovable.app/thoughts/growth-marketing-audit-checklist): Stage-by-stage audit for early-stage startups: one number, key questions and a red flag for Acquire, Activate, Engage, Retain and Monetize.
@@ -23,6 +26,6 @@ Ritik's work is organised around the growth funnel: Acquire, Activate, Engage, R
 
 ## Optional
 
-- [Full article text](https://ritik-arora-marketing-portfolio.lovable.app/llms-full.txt): All Thoughts articles in plain markdown.
+- [Full article text](https://ritik-arora-marketing-portfolio.lovable.app/llms-full.txt): All Notes articles in plain markdown.
 - [Resume (PDF)](https://ritik-arora-marketing-portfolio.lovable.app/ritik-arora-resume.pdf): Work history.
 - [LinkedIn](https://www.linkedin.com/in/ritikarora25/): Profile.

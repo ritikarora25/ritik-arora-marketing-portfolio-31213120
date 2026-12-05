@@ -38,15 +38,8 @@ const PortfolioLayout = ({ children }: { children: React.ReactNode }) => {
             Ritik Arora<span>.</span>
           </Link>
           <div className="top-btns">
-            <Link
-              className="btn btn-ghost"
-              to="/tools/retention-calculator"
-              aria-label="Retention and churn calculator"
-            >
-              Calculator
-            </Link>
-            <Link className="btn btn-ghost" to="/thoughts">
-              Thoughts
+            <Link className="btn btn-ghost" to="/resources" aria-label="Marketing resources">
+              Resources
             </Link>
             <MagneticButton className="btn btn-ghost" href="/#contact">
               Contact
@@ -68,6 +61,20 @@ const PortfolioLayout = ({ children }: { children: React.ReactNode }) => {
       </main>
 
       <footer className="pfooter wrap" style={{ position: "relative", zIndex: 1 }}>
+        <nav aria-label="Resource links" className="mb-4 flex flex-wrap gap-5">
+          <Link to="/resources" aria-label="Resources">
+            Resources
+          </Link>
+          <Link to="/thoughts" aria-label="Notes on CRM, Retention & Growth">
+            Notes
+          </Link>
+          <Link to="/tools" aria-label="Marketing tools">
+            Tools
+          </Link>
+          <Link to="/#contact" aria-label="Contact Ritik Arora">
+            Contact
+          </Link>
+        </nav>
         © 2026 Ritik Arora — built stage by stage, narrowing on purpose.
       </footer>
 

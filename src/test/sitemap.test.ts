@@ -3,6 +3,15 @@ import { sitemapXml } from "../../scripts/sitemap-xml";
 import { thoughts } from "@/data/thoughts";
 
 describe("Public sitemap", () => {
+  for (const path of ["/resources", "/tools"]) {
+    it(`includes the new ${path} directory without inventing dates`, () => {
+      const xml = sitemapXml([], "");
+      expect(xml).toContain(
+        `<loc>https://ritik-arora-marketing-portfolio.lovable.app${path}</loc>`,
+      );
+      expect(xml).not.toContain("<lastmod>");
+    });
+  }
   it("includes the standalone retention calculator", () => {
     expect(sitemapXml([], "")).toContain(
       "<loc>https://ritik-arora-marketing-portfolio.lovable.app/tools/retention-calculator</loc>",

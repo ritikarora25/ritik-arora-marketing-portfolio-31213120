@@ -30,6 +30,8 @@ export function sitemapXml(
   const paths = [
     "/",
     "/thoughts",
+    "/resources",
+    "/tools",
     RETENTION_PATH,
     ...slugs.map((slug) => `/thoughts/${encodeURIComponent(slug)}`),
   ];

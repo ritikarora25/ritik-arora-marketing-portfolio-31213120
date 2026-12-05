@@ -5,8 +5,8 @@ import { thoughts } from "@/data/thoughts";
 const Thoughts = () => (
   <PortfolioLayout>
     <section className="wrap thoughts-page">
-      <p className="thoughts-eyebrow">Thoughts</p>
-      <h1 className="thoughts-h1">Field notes on CRM, retention & growth</h1>
+      <p className="thoughts-eyebrow">Notes</p>
+      <h1 className="thoughts-h1">Notes on CRM, Retention &amp; Growth</h1>
       <p className="thoughts-lead">
         Notes and practical frameworks from work across CRM, lifecycle and retention. Free download:{" "}
         <a href="/downloads/crm-vs-cep-checklist.pdf" download>

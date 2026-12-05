@@ -21,7 +21,7 @@ const ThoughtPost = () => {
         className={`wrap thoughts-page thought-article${["customer-reactivation-before-win-back-campaign", "retention-rate-formula", "marketing-glossary", "how-to-choose-freelance-growth-marketer", "growth-marketing-audit-checklist"].includes(t.slug) ? " thought-article-guide" : ""}`}
       >
         <Link to="/thoughts" className="thought-back">
-          ← All thoughts
+          ← All notes
         </Link>
         <div className="thought-meta">
           <time dateTime={t.date}>{t.displayDate}</time>
@@ -221,7 +221,7 @@ const ThoughtPost = () => {
         </section>
         <nav className="thought-related" aria-labelledby="related-h">
           <h2 id="related-h" className="thought-h2">
-            More thoughts
+            More notes
           </h2>
           {related.length > 0 && (
             <div className="thoughts-list">
@@ -242,7 +242,7 @@ const ThoughtPost = () => {
             </div>
           )}
           <p className="thought-related-links">
-            <Link to="/thoughts">Browse all thoughts →</Link>
+            <Link to="/thoughts">Browse all notes →</Link>
             {" · "}
             <Link to="/">See the work behind these notes →</Link>
           </p>

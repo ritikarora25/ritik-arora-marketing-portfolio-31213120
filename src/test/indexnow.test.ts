@@ -4,6 +4,13 @@ import { thoughts } from "@/data/thoughts";
 import { INDEXNOW_KEY, indexNowPayload } from "@/lib/indexnow";
 
 describe("IndexNow", () => {
+  for (const path of ["/resources", "/tools"]) {
+    it(`includes the ${path} directory`, () => {
+      expect(indexNowPayload().urlList).toContain(
+        `https://ritik-arora-marketing-portfolio.lovable.app${path}`,
+      );
+    });
+  }
   it("lists the homepage, Thoughts and every article", () => {
     const urls = indexNowPayload().urlList;
     expect(urls).toContain("https://ritik-arora-marketing-portfolio.lovable.app/");

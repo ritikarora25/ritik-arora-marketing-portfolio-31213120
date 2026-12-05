@@ -8,6 +8,8 @@ export const INDEXNOW_KEY = "e9277873e0b84e3298a026ee5c06d21f";
 export const indexNowUrls = () => [
   `${SITE}/`,
   `${SITE}/thoughts`,
+  `${SITE}/resources`,
+  `${SITE}/tools`,
   `${SITE}${RETENTION_PATH}`,
   ...thoughts.map((t) => `${SITE}/thoughts/${encodeURIComponent(t.slug)}`),
 ];
