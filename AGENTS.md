@@ -16,3 +16,4 @@
 - Formatting is Prettier with `.prettierrc` (printWidth 100) and `.prettierignore` excluding generated files; ESLint ignores the same generated files. Run `bun run format` before committing so lint shows only real issues.
 - Standalone calculators keep pure validation/math in a browser-safe library and UI in pages; this makes cohort assumptions testable without editing articles.
 - Resources and Tools are additive directory routes; the Notes archive retains /thoughts and article URLs, and footer links keep the archive directly reachable site-wide to preserve discovery.
+- Curate contextual navigation in the browser-safe content-links module and render it separately from article bodies so adding resource links preserves article text and metadata.

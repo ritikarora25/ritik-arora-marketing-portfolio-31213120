@@ -2,6 +2,7 @@ import { useState } from "react";
 import PortfolioLayout from "@/components/PortfolioLayout";
 import MagneticButton from "@/components/MagneticButton";
 import { Link } from "@/lib/router-compat";
+import { calculatorReadingLinks } from "@/lib/content-links";
 import {
   calculateRetention,
   projectRetention,
@@ -264,12 +265,11 @@ export default function RetentionCalculator() {
         <section className="retention-reading">
           <h2>Behind the numbers</h2>
           <div>
-            <Link to="/thoughts/retention-rate-formula">
-              Customer retention rate: formulas & measurement →
-            </Link>
-            <Link to="/thoughts/customer-reactivation-before-win-back-campaign">
-              Before you build a win-back campaign →
-            </Link>
+            {calculatorReadingLinks.map((resource) => (
+              <Link key={resource.path} to={resource.path} aria-label={resource.label}>
+                {resource.label} →
+              </Link>
+            ))}
           </div>
         </section>
       </section>

@@ -1,5 +1,6 @@
 import PortfolioLayout from "@/components/PortfolioLayout";
 import { Link } from "@/lib/router-compat";
+import { calculatorReadingLinks } from "@/lib/content-links";
 
 export default function Tools() {
   return (
@@ -28,6 +29,18 @@ export default function Tools() {
             <span className="thought-cta">Open calculator →</span>
           </Link>
         </div>
+        <section className="retention-reading" aria-labelledby="tool-guides-h">
+          <h2 id="tool-guides-h" className="thought-h2">
+            Guides behind the tools
+          </h2>
+          <div>
+            {calculatorReadingLinks.slice(0, 2).map((resource) => (
+              <Link key={resource.path} to={resource.path} aria-label={resource.label}>
+                {resource.label} →
+              </Link>
+            ))}
+          </div>
+        </section>
       </section>
     </PortfolioLayout>
   );

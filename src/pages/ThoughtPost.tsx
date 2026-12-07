@@ -6,6 +6,7 @@ import { termSlug } from "@/data/glossary";
 import { thoughtHeadingTag } from "@/lib/thought-headings";
 import { TermCopyLink } from "@/components/TermCopyLink";
 import { GlossaryFilter } from "@/components/GlossaryFilter";
+import { glossaryResourceLinks, noteResourceLinks } from "@/lib/content-links";
 import NotFound from "./NotFound";
 
 const ThoughtPost = () => {
@@ -80,9 +81,18 @@ const ThoughtPost = () => {
                         ? line.match(/^- \*\*(.+?):\*\*/)?.[1]
                         : undefined;
                     const slug = name ? termSlug(name) : undefined;
+                    const resource = name ? glossaryResourceLinks[name] : undefined;
                     return (
                       <li key={j} id={slug}>
                         {renderInline(line.replace(/^- /, ""))}
+                        {resource && (
+                          <>
+                            {" "}
+                            <Link to={resource.path} aria-label={resource.label}>
+                              {resource.label} →
+                            </Link>
+                          </>
+                        )}
                         {slug && name && (
                           <>
                             {" "}
@@ -171,6 +181,22 @@ const ThoughtPost = () => {
             return <p key={i}>{renderInline(p)}</p>;
           })}
         </div>
+        {(noteResourceLinks[t.slug]?.length ?? 0) > 0 && (
+          <nav className="thought-body" aria-labelledby="resources-h">
+            <h2 id="resources-h" className="thought-h2">
+              Put this into practice
+            </h2>
+            <ul>
+              {noteResourceLinks[t.slug]?.map((resource) => (
+                <li key={resource.path}>
+                  <Link to={resource.path} aria-label={resource.label}>
+                    {resource.label} →
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
         {t.sources && t.sources.length > 0 && (
           <section className="thought-body" aria-labelledby="sources-h">
             <h2 id="sources-h" className="thought-h2">

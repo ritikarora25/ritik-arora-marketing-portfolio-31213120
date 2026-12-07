@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { Persona, StageId } from "@/data/journey";
 import { stageCompanies, stageCopy, stageMeta, mostRelevantStage } from "@/data/journey";
+import { stageResourceLinks } from "@/lib/content-links";
+import { Link } from "@/lib/router-compat";
 
 interface Props {
   stage: StageId;
@@ -150,6 +152,16 @@ const StageCard = ({ stage, persona }: Props) => {
             </div>
           </div>
         </details>
+        <nav className="thought-related-links" aria-label={`${meta.label} resources`}>
+          {stageResourceLinks[stage].map((resource, index) => (
+            <span key={resource.path}>
+              {index > 0 && " · "}
+              <Link to={resource.path} aria-label={resource.label}>
+                {resource.label} →
+              </Link>
+            </span>
+          ))}
+        </nav>
       </article>
     </div>
   );
