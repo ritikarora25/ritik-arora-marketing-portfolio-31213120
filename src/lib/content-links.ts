@@ -30,6 +30,7 @@ const formulaLink: ContentLink = {
 
 /** Curated next steps; no automatic keyword matching or article-body rewrites. */
 export const noteResourceLinks: Record<string, readonly ContentLink[]> = {
+  "ltv-vs-clv": [retentionCalculatorLink, auditLink],
   "growth-marketing-audit-checklist": [retentionCalculatorLink, lifecycleLink],
   "what-does-a-product-marketer-do": [auditLink, lifecycleLink],
   "how-to-choose-freelance-growth-marketer": [auditLink, retentionCalculatorLink],
@@ -54,7 +55,7 @@ export const stageResourceLinks: Record<StageId, readonly ContentLink[]> = {
     { path: "/thoughts/best-crm-for-2027", label: "Compare Sales CRM & engagement platforms" },
   ],
   retain: [retentionCalculatorLink, reactivationLink],
-  monetize: [auditLink],
+  monetize: [auditLink, { path: "/thoughts/ltv-vs-clv", label: "Clarify LTV vs CLV in marketing" }],
 };
 
 export const calculatorReadingLinks: readonly ContentLink[] = [
@@ -62,4 +63,5 @@ export const calculatorReadingLinks: readonly ContentLink[] = [
   reactivationLink,
   lifecycleLink,
   auditLink,
+  { path: "/thoughts/ltv-vs-clv", label: "Understand how retention connects to customer value" },
 ];

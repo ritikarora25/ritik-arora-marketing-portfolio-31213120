@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import ThoughtPost from "@/pages/ThoughtPost";
 import { getThought } from "@/data/thoughts";
-import { SITE, pageMeta, articleShareImage } from "@/lib/seo";
+import { SITE, pageMeta, articleCover } from "@/lib/seo";
 import { articleJsonLd } from "@/lib/content-jsonld";
 
 export const Route = createFileRoute("/thoughts/$slug")({
@@ -17,6 +17,7 @@ export const Route = createFileRoute("/thoughts/$slug")({
         meta: [{ title: "Not found — Ritik Arora" }, { name: "robots", content: "noindex" }],
       };
     const url = `${SITE}/thoughts/${t.slug}`;
+    const cover = articleCover(t.slug);
     return {
       meta: [
         ...pageMeta({
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/thoughts/$slug")({
           description: t.seoDescription ?? t.summary,
           path: `/thoughts/${t.slug}`,
           type: "article",
-          image: articleShareImage(t.slug),
+          image: cover.share,
           imageAlt: t.title,
         }),
         { property: "article:published_time", content: t.date },
@@ -39,9 +40,9 @@ export const Route = createFileRoute("/thoughts/$slug")({
           rel: "preload",
           as: "image",
           type: "image/webp",
-          href: `/og/${t.slug}-1200.webp`,
-          imageSrcSet: `/og/${t.slug}-640.webp 640w, /og/${t.slug}-1200.webp 1200w`,
-          imageSizes: "(max-width: 760px) 100vw, 720px",
+          href: cover.webp,
+          imageSrcSet: cover.srcSet,
+          imageSizes: cover.sizes,
           fetchPriority: "high",
         },
       ],

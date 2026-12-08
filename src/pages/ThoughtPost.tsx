@@ -8,12 +8,14 @@ import { TermCopyLink } from "@/components/TermCopyLink";
 import { GlossaryFilter } from "@/components/GlossaryFilter";
 import { glossaryResourceLinks, noteResourceLinks } from "@/lib/content-links";
 import NotFound from "./NotFound";
+import { articleCover } from "@/lib/seo";
 
 const ThoughtPost = () => {
   const { slug = "" } = useParams();
   const t = getThought(slug);
   if (!t) return <NotFound />;
   const related = getRelatedThoughts(t.slug);
+  const cover = articleCover(t.slug);
   const paragraphs = t.body.split(/\n\s*\n/);
 
   return (
@@ -39,14 +41,10 @@ const ThoughtPost = () => {
         </div>
         <h1 className="thoughts-h1">{t.title}</h1>
         <picture>
-          <source
-            type="image/webp"
-            srcSet={`/og/${t.slug}-640.webp 640w, /og/${t.slug}-1200.webp 1200w`}
-            sizes="(max-width: 760px) 100vw, 720px"
-          />
+          <source type="image/webp" srcSet={cover.srcSet} sizes={cover.sizes} />
           <img
             className="thought-cover"
-            src={`/og/${t.slug}.jpg`}
+            src={cover.src}
             alt={`Cover graphic for the article: ${t.title}`}
             width={1200}
             height={630}

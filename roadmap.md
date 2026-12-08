@@ -1,5 +1,8 @@
 # Tasks
 
+- [x] Create the marketing-focused LTV vs CLV article with a cover and contextual links.
+- [x] Verify article rendering, metadata, discovery outputs, and existing article preservation.
+
 - [x] Add and verify a standalone retention and churn calculator, with navigation and search metadata.
 - [x] Add Resources and Tools directories and simplify navigation without changing existing URLs.
 - [x] Rename the visible Thoughts identity to Notes while preserving article data and SEO.

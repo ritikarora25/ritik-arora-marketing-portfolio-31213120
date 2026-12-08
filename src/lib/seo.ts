@@ -10,6 +10,15 @@ export const SHARE_IMAGE = `${SITE}/lovable-uploads/b900e373-588f-4459-b950-6d8f
 /** Absolute URL of an article's 1200x630 share card in public/og/. */
 export const articleShareImage = (slug: string) => `${SITE}/og/${slug}.jpg`;
 
+/** One source of truth for the rendered cover and its matching preload. */
+export const articleCover = (slug: string) => ({
+  src: `/og/${slug}.jpg`,
+  share: articleShareImage(slug),
+  webp: `/og/${slug}-1200.webp`,
+  srcSet: `/og/${slug}-640.webp 640w, /og/${slug}-1200.webp 1200w`,
+  sizes: "(max-width: 760px) 100vw, 720px",
+});
+
 /** Builds the full set of title, description, Open Graph and Twitter tags for a page. */
 export const pageMeta = (o: {
   title: string;

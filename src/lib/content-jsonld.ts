@@ -1,7 +1,7 @@
 import { allGlossaryTerms, termSlug } from "@/data/glossary";
 import type { Thought } from "@/data/thoughts";
 import { profileJsonLd } from "@/lib/profile-jsonld";
-import { SITE, articleShareImage } from "@/lib/seo";
+import { SITE, articleCover } from "@/lib/seo";
 
 export const websiteJsonLd = {
   "@type": "WebSite",
@@ -95,7 +95,7 @@ export function articleJsonLd(post: Thought) {
         author: { "@type": "Person", "@id": person["@id"], name: person.name, url: person.url },
         publisher: { "@id": person["@id"] },
         mainEntityOfPage: { "@id": `${url}#webpage` },
-        image: articleShareImage(post.slug),
+        image: articleCover(post.slug).share,
         isPartOf: {
           "@type": "Blog",
           "@id": blogId,
