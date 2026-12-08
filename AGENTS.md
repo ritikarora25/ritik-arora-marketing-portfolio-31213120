@@ -18,3 +18,4 @@
 - Resources and Tools are additive directory routes; the Notes archive retains /thoughts and article URLs, and footer links keep the archive directly reachable site-wide to preserve discovery.
 - Curate contextual navigation in the browser-safe content-links module and render it separately from article bodies so adding resource links preserves article text and metadata.
 - Derive article cover candidates and preload sizes from the shared SEO cover helper so displayed and preloaded images stay aligned.
+- Keep large-image preview permission in the shared pageMeta helper so every public content page inherits it once, while explicit noindex metadata on missing articles remains unchanged.

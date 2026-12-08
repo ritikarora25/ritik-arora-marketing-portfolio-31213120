@@ -37,6 +37,7 @@ export const pageMeta = (o: {
   return [
     { title: o.title },
     { name: "description", content: o.description },
+    { name: "robots", content: "max-image-preview:large" },
     { property: "og:title", content: ogTitle },
     { property: "og:description", content: ogDescription },
     { property: "og:type", content: o.type ?? "website" },
