@@ -14,6 +14,7 @@ import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ProductMarketingIndexRouteImport } from './routes/product-marketing/index'
 import { Route as ThoughtsIndexRouteImport } from './routes/thoughts/index'
 import { Route as ThoughtsSlugRouteImport } from './routes/thoughts/$slug'
 import { Route as ToolsIndexRouteImport } from './routes/tools/index'
@@ -42,6 +43,11 @@ const RssDotxmlRoute = RssDotxmlRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductMarketingIndexRoute = ProductMarketingIndexRouteImport.update({
+  id: '/product-marketing/',
+  path: '/product-marketing/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ThoughtsIndexRoute = ThoughtsIndexRouteImport.update({
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/thoughts/$slug': typeof ThoughtsSlugRoute
   '/tools/retention-calculator': typeof ToolsRetentionCalculatorRoute
+  '/product-marketing/': typeof ProductMarketingIndexRoute
   '/thoughts/': typeof ThoughtsIndexRoute
   '/tools/': typeof ToolsIndexRoute
 }
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/thoughts/$slug': typeof ThoughtsSlugRoute
   '/tools/retention-calculator': typeof ToolsRetentionCalculatorRoute
+  '/product-marketing': typeof ProductMarketingIndexRoute
   '/thoughts': typeof ThoughtsIndexRoute
   '/tools': typeof ToolsIndexRoute
 }
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/thoughts/$slug': typeof ThoughtsSlugRoute
   '/tools/retention-calculator': typeof ToolsRetentionCalculatorRoute
+  '/product-marketing/': typeof ProductMarketingIndexRoute
   '/thoughts/': typeof ThoughtsIndexRoute
   '/tools/': typeof ToolsIndexRoute
 }
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/thoughts/$slug'
     | '/tools/retention-calculator'
+    | '/product-marketing/'
     | '/thoughts/'
     | '/tools/'
   fileRoutesByTo: FileRoutesByTo
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/thoughts/$slug'
     | '/tools/retention-calculator'
+    | '/product-marketing'
     | '/thoughts'
     | '/tools'
   id:
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/thoughts/$slug'
     | '/tools/retention-calculator'
+    | '/product-marketing/'
     | '/thoughts/'
     | '/tools/'
   fileRoutesById: FileRoutesById
@@ -144,6 +156,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ThoughtsSlugRoute: typeof ThoughtsSlugRoute
   ToolsRetentionCalculatorRoute: typeof ToolsRetentionCalculatorRoute
+  ProductMarketingIndexRoute: typeof ProductMarketingIndexRoute
   ThoughtsIndexRoute: typeof ThoughtsIndexRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
 }
@@ -185,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/product-marketing/': {
+      id: '/product-marketing/'
+      path: '/product-marketing'
+      fullPath: '/product-marketing/'
+      preLoaderRoute: typeof ProductMarketingIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/thoughts/': {
       id: '/thoughts/'
       path: '/thoughts'
@@ -224,6 +244,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ThoughtsSlugRoute: ThoughtsSlugRoute,
   ToolsRetentionCalculatorRoute: ToolsRetentionCalculatorRoute,
+  ProductMarketingIndexRoute: ProductMarketingIndexRoute,
   ThoughtsIndexRoute: ThoughtsIndexRoute,
   ToolsIndexRoute: ToolsIndexRoute,
 }

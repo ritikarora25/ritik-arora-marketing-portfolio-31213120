@@ -2,6 +2,7 @@ import PortfolioLayout from "@/components/PortfolioLayout";
 import { Link } from "@/lib/router-compat";
 import { thoughts } from "@/data/thoughts";
 import { RETENTION_PATH } from "@/lib/retention-calculator";
+import { PRODUCT_MARKETING_PATH, productMarketingCategories } from "@/lib/product-marketing";
 
 const featuredNotes = ["growth-marketing-audit-checklist", "marketing-glossary"]
   .map((slug) => thoughts.find((t) => t.slug === slug))
@@ -14,9 +15,10 @@ export default function Resources() {
         <p className="thoughts-eyebrow">Ritik Arora · Resources</p>
         <h1 className="thoughts-h1">Marketing resources</h1>
         <p className="thoughts-lead">
-          Tools and field notes on customer journeys, lifecycle marketing and sustainable growth.
+          Product marketing, tools and field notes on customer journeys, lifecycle marketing and
+          sustainable growth.
         </p>
-        <div className="res-grid">
+        <div className="res-grid res-grid--three">
           <article className="res-card res-card--tools">
             <p className="res-badge">Interactive · 1 tool</p>
             <h2 className="thought-title">Put the numbers to work</h2>
@@ -35,6 +37,25 @@ export default function Resources() {
             </ul>
             <Link to="/tools" className="res-more">
               Browse all tools →
+            </Link>
+          </article>
+          <article className="res-card res-card--product">
+            <p className="res-badge">Product Marketing · 4 categories</p>
+            <h2 className="thought-title">Product Marketing</h2>
+            <ol className="pm-preview">
+              {productMarketingCategories.map((category) => (
+                <li key={category.number}>
+                  <span aria-hidden="true">{category.number}</span>
+                  {category.name}
+                </li>
+              ))}
+            </ol>
+            <Link
+              to={PRODUCT_MARKETING_PATH}
+              className="res-more"
+              aria-label="Explore Product Marketing"
+            >
+              Explore Product Marketing →
             </Link>
           </article>
           <article className="res-card res-card--notes">

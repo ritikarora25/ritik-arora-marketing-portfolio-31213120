@@ -10,3 +10,9 @@
 - [x] Review previous topic research and recommend the next article, not a new calculator.
 - [x] Add contextual internal links across notes, glossary, calculator, and portfolio without changing existing URLs or metadata.
 - [x] Verify navigation and run the affected tests.
+
+## Product Marketing hub
+
+- [x] Add Product Marketing to Resources without changing existing article URLs.
+- [x] Create the Product Marketing page with four category names only.
+- [x] Update discovery and verify navigation, metadata, and mobile layout.

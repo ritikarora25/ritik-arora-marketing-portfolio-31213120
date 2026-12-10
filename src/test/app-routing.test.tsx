@@ -10,6 +10,7 @@ import { thoughts } from "@/data/thoughts";
 describe("App routing", () => {
   for (const [path, routeId] of [
     ["/resources", "/resources"],
+    ["/product-marketing", "/product-marketing/"],
     ["/tools", "/tools/"],
     ["/thoughts", "/thoughts/"],
     ["/tools/retention-calculator", "/tools/retention-calculator"],

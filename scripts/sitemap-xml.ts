@@ -1,4 +1,5 @@
 import { RETENTION_PATH } from "../src/lib/retention-calculator";
+import { PRODUCT_MARKETING_PATH } from "../src/lib/product-marketing";
 
 const ORIGIN = "https://ritik-arora-marketing-portfolio.lovable.app";
 
@@ -31,6 +32,7 @@ export function sitemapXml(
     "/",
     "/thoughts",
     "/resources",
+    PRODUCT_MARKETING_PATH,
     "/tools",
     RETENTION_PATH,
     ...slugs.map((slug) => `/thoughts/${encodeURIComponent(slug)}`),

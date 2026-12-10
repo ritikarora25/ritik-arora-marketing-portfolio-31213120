@@ -2453,3 +2453,77 @@ li:target {
   margin-top: auto;
   text-decoration: none;
 }
+
+/* Product Marketing category index */
+.res-card--product {
+  border-top-color: var(--ink);
+}
+.res-card--product .res-badge {
+  color: var(--ink);
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
+}
+.pm-preview {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 26px;
+  display: grid;
+  gap: 14px;
+}
+.pm-preview li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+.pm-preview li span {
+  color: var(--indigo);
+  font-variant-numeric: tabular-nums;
+}
+.pm-back {
+  display: inline-block;
+  margin-bottom: 28px;
+}
+.pm-categories {
+  display: grid;
+  margin-top: 36px;
+  border-top: 1px solid var(--line);
+}
+.pm-category {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 18px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pm-number {
+  color: var(--indigo);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+.pm-category h2 {
+  color: var(--ink);
+  font-size: 1.4rem;
+  line-height: 1.4;
+  font-weight: 600;
+  margin: 0;
+}
+@media (min-width: 1024px) {
+  .res-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .res-grid--three .res-card {
+    padding: 24px;
+  }
+}
+@media (max-width: 479px) {
+  .pm-category {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 12px;
+    padding: 24px 0;
+  }
+  .pm-category h2 {
+    font-size: 1.15rem;
+  }
+}

@@ -1,4 +1,5 @@
 import { SITE, pageMeta } from "@/lib/seo";
+import { PRODUCT_MARKETING_PATH } from "@/lib/product-marketing";
 
 export const RESOURCE_PATH = "/resources";
 export const TOOLS_PATH = "/tools";
@@ -14,6 +15,9 @@ export function directoryHead(
     { name: "Home", path: "/" },
     { name: "Resources", path: RESOURCE_PATH },
     ...(path === TOOLS_PATH ? [{ name: "Tools", path: TOOLS_PATH }] : []),
+    ...(path === PRODUCT_MARKETING_PATH
+      ? [{ name: "Product Marketing", path: PRODUCT_MARKETING_PATH }]
+      : []),
   ];
   return {
     meta: pageMeta({ title, description, path }).filter(
