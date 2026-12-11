@@ -46,7 +46,13 @@ export default function Resources() {
               {productMarketingCategories.map((category) => (
                 <li key={category.number}>
                   <span aria-hidden="true">{category.number}</span>
-                  {category.name}
+                  {category.path ? (
+                    <Link to={category.path} className="pm-preview-link">
+                      {category.name}
+                    </Link>
+                  ) : (
+                    category.name
+                  )}
                 </li>
               ))}
             </ol>

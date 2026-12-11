@@ -2527,3 +2527,433 @@ li:target {
     font-size: 1.15rem;
   }
 }
+
+/* Understanding Product Marketing field guide */
+.pm-category-link,
+.pm-preview-link {
+  color: inherit;
+  text-decoration: none;
+}
+.pm-category-link:hover,
+.pm-preview-link:hover {
+  color: var(--indigo);
+}
+.pm-category-link:focus-visible,
+.pm-preview-link:focus-visible,
+.upm a:focus-visible,
+.upm-table:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+}
+.upm {
+  --upm-text: color-mix(in srgb, var(--ink) 82%, transparent);
+  --upm-muted: color-mix(in srgb, var(--ink) 64%, transparent);
+}
+.upm-hero .thoughts-h1 {
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  margin-bottom: 22px;
+}
+.upm-lead {
+  max-width: 760px;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--upm-text);
+  margin-bottom: 16px;
+}
+.upm-lead strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.upm-flow-block {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.upm-flow-title,
+.upm-toc-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--upm-muted);
+  margin-bottom: 20px;
+}
+.upm-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.upm-flow li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 18px 16px 0 0;
+  border-top: 2px solid var(--indigo);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+.upm-flow li:last-child {
+  border-top-color: var(--coral);
+}
+.upm-flow li::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--indigo);
+}
+.upm-flow li:last-child::before {
+  background: var(--coral);
+}
+.upm-flow-num,
+.upm-num {
+  color: var(--indigo);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.upm-flow-num {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.upm-flow strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.upm-flow-text {
+  color: var(--upm-muted);
+}
+.upm-note {
+  margin-top: 22px;
+  max-width: 640px;
+  font-size: 0.92rem;
+  color: var(--upm-muted);
+}
+.upm-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 720px);
+  gap: 64px;
+  margin-top: 64px;
+  align-items: start;
+}
+.upm-toc {
+  position: sticky;
+  top: 104px;
+}
+.upm-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  border-left: 1px solid var(--line);
+}
+.upm-toc a {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px 0 8px 14px;
+  margin-left: -1px;
+  border-left: 1px solid transparent;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--upm-text);
+  text-decoration: none;
+}
+.upm-toc a span {
+  color: var(--indigo);
+  font-variant-numeric: tabular-nums;
+}
+.upm-toc a:hover {
+  color: var(--indigo);
+  border-left-color: var(--indigo);
+}
+.upm-body {
+  min-width: 0;
+  color: var(--upm-text);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+.upm-section {
+  scroll-margin-top: 100px;
+  padding-bottom: 56px;
+  margin-bottom: 56px;
+  border-bottom: 1px solid var(--line);
+}
+.upm-section:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.upm-body p {
+  margin-bottom: 18px;
+}
+.upm-body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.upm-body a {
+  color: var(--indigo);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.upm-h2 {
+  display: grid;
+  gap: 10px;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+.upm-h2 .upm-num {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.upm-body h3 {
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 40px 0 14px;
+}
+.upm-body h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.upm-body h3 .upm-num,
+.upm-body h4 .upm-num {
+  margin-right: 10px;
+}
+.upm-list,
+.upm-steps {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+.upm-list {
+  list-style: disc;
+}
+.upm-steps {
+  list-style: decimal;
+}
+.upm-list li::marker,
+.upm-steps li::marker {
+  color: var(--indigo);
+}
+.upm-sub {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--upm-muted);
+  margin-bottom: 8px !important;
+}
+.upm-phases,
+.upm-blocks,
+.upm-ladder {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.upm-phases > li {
+  padding-left: 22px;
+  border-left: 2px solid var(--line);
+  margin-bottom: 8px;
+}
+.upm-phases > li h3 {
+  margin-top: 32px;
+}
+.upm-callout,
+.upm-example {
+  margin: 28px 0;
+  padding: 20px 22px;
+  border-left: 3px solid var(--coral);
+  background: color-mix(in srgb, var(--coral) 7%, transparent);
+  border-radius: 0 10px 10px 0;
+}
+.upm-example {
+  border-left-color: var(--indigo);
+  background: color-mix(in srgb, var(--indigo) 6%, transparent);
+}
+.upm-callout p:last-child,
+.upm-example > :last-child {
+  margin-bottom: 0;
+}
+.upm-example-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  margin-bottom: 8px !important;
+}
+.upm-quote {
+  margin: 24px 0;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.upm-quote strong {
+  color: var(--indigo);
+  font-weight: 500;
+}
+.upm-versus {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 22px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.upm-versus-col {
+  padding: 22px 22px 6px;
+  border-top: 3px solid var(--indigo);
+}
+.upm-versus-col--msg {
+  border-top-color: var(--coral);
+  border-left: 1px solid var(--line);
+}
+.upm-versus-col h4 {
+  margin-bottom: 14px;
+}
+.upm-versus-col .upm-list {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.upm-blocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 32px;
+  margin-bottom: 8px;
+}
+.upm-blocks p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+.upm-ladder {
+  margin-bottom: 20px;
+  border-top: 1px solid var(--line);
+}
+.upm-ladder li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.upm-ladder strong {
+  color: var(--indigo);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-top: 4px;
+}
+.upm .upm-table {
+  background: #fff;
+}
+.upm .thought-table tbody th {
+  white-space: normal;
+  min-width: 150px;
+}
+.upm-faq h3:first-child,
+.upm-faq > div:first-child h3 {
+  margin-top: 0;
+}
+.upm-sources {
+  margin: 0 0 8px;
+  padding-left: 22px;
+  list-style: decimal;
+  display: grid;
+  gap: 12px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+@media (max-width: 1023px) {
+  .upm-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    margin-top: 44px;
+  }
+  .upm-toc {
+    position: static;
+  }
+  .upm-toc ol {
+    display: flex;
+    gap: 8px;
+    border-left: 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+  }
+  .upm-toc li {
+    flex: 0 0 auto;
+  }
+  .upm-toc a {
+    display: flex;
+    margin: 0;
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    white-space: nowrap;
+  }
+  .upm-toc a:hover {
+    border-color: var(--indigo);
+  }
+}
+@media (max-width: 859px) {
+  .upm-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .upm-flow li {
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 10px;
+    padding: 0 0 20px 22px;
+    border-top: 0;
+    border-left: 2px solid var(--indigo);
+  }
+  .upm-flow li:last-child {
+    border-left-color: var(--coral);
+    padding-bottom: 0;
+  }
+  .upm-flow li::before {
+    top: 4px;
+    left: -6px;
+  }
+  .upm-flow-text {
+    grid-column: 2;
+  }
+}
+@media (max-width: 639px) {
+  .upm-versus,
+  .upm-blocks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .upm-versus-col--msg {
+    border-left: 0;
+  }
+  .upm-ladder li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .upm-section {
+    padding-bottom: 40px;
+    margin-bottom: 40px;
+  }
+}

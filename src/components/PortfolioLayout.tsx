@@ -65,6 +65,9 @@ const PortfolioLayout = ({ children }: { children: React.ReactNode }) => {
           <Link to="/resources" aria-label="Resources">
             Resources
           </Link>
+          <Link to="/product-marketing" aria-label="Product Marketing guides">
+            Product Marketing
+          </Link>
           <Link to="/thoughts" aria-label="Notes on CRM, Retention & Growth">
             Notes
           </Link>

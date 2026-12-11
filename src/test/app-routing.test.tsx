@@ -11,6 +11,7 @@ describe("App routing", () => {
   for (const [path, routeId] of [
     ["/resources", "/resources"],
     ["/product-marketing", "/product-marketing/"],
+    ["/product-marketing/understanding", "/product-marketing/understanding"],
     ["/tools", "/tools/"],
     ["/thoughts", "/thoughts/"],
     ["/tools/retention-calculator", "/tools/retention-calculator"],

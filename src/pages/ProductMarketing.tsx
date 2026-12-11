@@ -17,7 +17,15 @@ export default function ProductMarketing() {
               <span className="pm-number" aria-hidden="true">
                 {category.number}
               </span>
-              <h2>{category.name}</h2>
+              <h2>
+                {category.path ? (
+                  <Link to={category.path} className="pm-category-link">
+                    {category.name} <span aria-hidden="true">→</span>
+                  </Link>
+                ) : (
+                  category.name
+                )}
+              </h2>
             </section>
           ))}
         </div>

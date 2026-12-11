@@ -1,9 +1,86 @@
-export const PRODUCT_MARKETING_PATH = "/product-marketing";
+import { SITE, pageMeta } from "./seo";
 
-// Category destinations will be added only when their content is ready.
-export const productMarketingCategories = [
-  { number: "01", name: "Understanding Product Marketing" },
+export const PRODUCT_MARKETING_PATH = "/product-marketing";
+export const UNDERSTANDING_PM_PATH = `${PRODUCT_MARKETING_PATH}/understanding`;
+
+export type ProductMarketingCategory = { number: string; name: string; path?: string };
+
+// A category gets a path only once its page is published.
+export const productMarketingCategories: readonly ProductMarketingCategory[] = [
+  { number: "01", name: "Understanding Product Marketing", path: UNDERSTANDING_PM_PATH },
   { number: "02", name: "Product Marketing by Industry" },
   { number: "03", name: "Career & Learning" },
   { number: "04", name: "Research & Perspectives" },
-] as const;
+];
+
+export const publishedProductMarketingCategories = productMarketingCategories.filter(
+  (category): category is ProductMarketingCategory & { path: string } =>
+    category.path !== undefined,
+);
+
+/** Hub plus every published category page, for sitemap and IndexNow. */
+export const productMarketingPaths = [
+  PRODUCT_MARKETING_PATH,
+  ...publishedProductMarketingCategories.map((category) => category.path),
+];
+
+export const UNDERSTANDING_PM_TITLE = "Understanding Product Marketing | Ritik Arora";
+export const UNDERSTANDING_PM_DESCRIPTION =
+  "A practical guide to product marketing: what PMMs do, how positioning and messaging work, and how teams plan launches and go-to-market.";
+
+/** Head for a Product Marketing guide page: WebPage + named breadcrumbs, no dates. */
+export function productMarketingGuideHead(
+  path: string,
+  name: string,
+  title: string,
+  description: string,
+) {
+  const url = `${SITE}${path}`;
+  const trail = [
+    { name: "Home", path: "/" },
+    { name: "Resources", path: "/resources" },
+    { name: "Product Marketing", path: PRODUCT_MARKETING_PATH },
+    { name, path },
+  ];
+  return {
+    meta: pageMeta({ title, description, path, type: "article" }).filter(
+      (tag) =>
+        !("property" in tag && tag.property?.startsWith("og:image")) &&
+        !("name" in tag && tag.name === "twitter:image"),
+    ),
+    links: [{ rel: "canonical", href: url }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": `${url}#webpage`,
+              url,
+              name,
+              description,
+              inLanguage: "en",
+              isPartOf: { "@id": `${SITE}/#website` },
+              author: { "@id": `${SITE}/#person` },
+              about: { "@type": "Thing", name: "Product marketing" },
+              breadcrumb: { "@id": `${url}#breadcrumbs` },
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${url}#breadcrumbs`,
+              name: "Breadcrumbs",
+              itemListElement: trail.map((item, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                name: item.name,
+                item: `${SITE}${item.path}`,
+              })),
+            },
+          ],
+        }),
+      },
+    ],
+  };
+}

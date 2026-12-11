@@ -8,7 +8,8 @@ Ritik's work is organised around the growth funnel: Acquire, Activate, Engage, R
 
 - [Home](https://ritik-arora-marketing-portfolio.lovable.app/): Experience across the five funnel stages, skills, achievements, education, and contact.
 - [Resources](https://ritik-arora-marketing-portfolio.lovable.app/resources): Product marketing, marketing tools and notes.
-- [Product Marketing](https://ritik-arora-marketing-portfolio.lovable.app/product-marketing): Category index for Understanding Product Marketing, Product Marketing by Industry, Career & Learning, and Research & Perspectives; category content is not yet published.
+- [Product Marketing](https://ritik-arora-marketing-portfolio.lovable.app/product-marketing): Category index for Understanding Product Marketing, Product Marketing by Industry, Career & Learning, and Research & Perspectives; only the first category is published so far.
+- [Understanding Product Marketing](https://ritik-arora-marketing-portfolio.lovable.app/product-marketing/understanding): Field guide to what product marketing is, what a product marketing manager does, positioning, messaging, go-to-market strategy and product launches, with comparison tables, an FAQ and sources.
 - [Tools](https://ritik-arora-marketing-portfolio.lovable.app/tools): Free marketing calculators.
 - [Retention & Churn Calculator](https://ritik-arora-marketing-portfolio.lovable.app/tools/retention-calculator): Customer rates and cohort projections.
 - [Notes on CRM, Retention & Growth](https://ritik-arora-marketing-portfolio.lovable.app/thoughts): Field notes on CRM, lifecycle, retention and product marketing. Existing Thoughts URLs are unchanged.

@@ -16,3 +16,9 @@
 - [x] Add Product Marketing to Resources without changing existing article URLs.
 - [x] Create the Product Marketing page with four category names only.
 - [x] Update discovery and verify navigation, metadata, and mobile layout.
+
+## Understanding Product Marketing guide
+
+- [ ] Build the guide at /product-marketing/understanding and link it from the hub.
+- [ ] Update discovery (sitemap, IndexNow, llms) and tests.
+- [ ] Verify desktop and mobile in the browser.
