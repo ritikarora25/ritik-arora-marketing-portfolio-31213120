@@ -21,3 +21,4 @@
 - Keep large-image preview permission in the shared pageMeta helper so every public content page inherits it once, while explicit noindex metadata on missing articles remains unchanged.
 - Keep Product Marketing category labels and published guide paths in the browser-safe `src/lib/product-marketing.ts`; a category gets a `path` only when its page exists, and hub links, sitemap and IndexNow derive from that list so the hub never points to unfinished URLs.
 - Product Marketing guides are standalone server-rendered pages (not Thoughts articles) using `productMarketingGuideHead` for WebPage + breadcrumb data without dates, so the Notes archive and its feeds stay unchanged.
+- Keep the Understanding Product Marketing markdown export aligned with its editorial page and append it as a separate field-guide section in llms-full.txt, so AI readers receive the guide without moving or duplicating Notes.

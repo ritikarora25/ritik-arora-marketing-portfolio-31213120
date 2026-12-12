@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { thoughts } from "@/data/thoughts";
+import understandingGuide from "@/data/understanding-product-marketing.md?raw";
 
 const SITE = "https://ritik-arora-marketing-portfolio.lovable.app";
 
@@ -13,7 +14,7 @@ export function llmsFullText() {
       : "";
     return `## ${t.title}\n\nURL: ${SITE}/thoughts/${t.slug}\nPublished: ${t.date}\nAuthor: Ritik Arora\n\n${t.summary}\n${take}\n${t.body}\n${src}`;
   });
-  return `# Ritik Arora — Notes (full text)\n\n> Field notes by Ritik Arora, a growth and retention marketer (CRM, lifecycle, product marketing). Portfolio: ${SITE}/\n\nResources: ${SITE}/resources\nProduct Marketing: ${SITE}/product-marketing\nUnderstanding Product Marketing (field guide): ${SITE}/product-marketing/understanding\nTools: ${SITE}/tools\nNotes: ${SITE}/thoughts\n\n${parts.join("\n\n---\n\n")}\n`;
+  return `# Ritik Arora — Notes (full text)\n\n> Field notes by Ritik Arora, a growth and retention marketer (CRM, lifecycle, product marketing). Portfolio: ${SITE}/\n\nResources: ${SITE}/resources\nProduct Marketing: ${SITE}/product-marketing\nUnderstanding Product Marketing (field guide): ${SITE}/product-marketing/understanding\nTools: ${SITE}/tools\nNotes: ${SITE}/thoughts\n\n${parts.join("\n\n---\n\n")}\n\n---\n\n# Product Marketing field guides\n\nURL: ${SITE}/product-marketing/understanding\nAuthor: Ritik Arora\n\n${understandingGuide}\n`;
 }
 
 export const Route = createFileRoute("/llms-full.txt")({

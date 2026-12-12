@@ -19,6 +19,6 @@
 
 ## Understanding Product Marketing guide
 
-- [ ] Build the guide at /product-marketing/understanding and link it from the hub.
-- [ ] Update discovery (sitemap, IndexNow, llms) and tests.
-- [ ] Verify desktop and mobile in the browser.
+- [x] Build the guide at /product-marketing/understanding and link it from the hub.
+- [x] Update discovery (sitemap, IndexNow, llms) and tests.
+- [x] Verify desktop and mobile in the browser.
