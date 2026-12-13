@@ -22,3 +22,10 @@
 - [x] Build the guide at /product-marketing/understanding and link it from the hub.
 - [x] Update discovery (sitemap, IndexNow, llms) and tests.
 - [x] Verify desktop and mobile in the browser.
+
+## Search and AI retrieval improvements
+
+- [ ] Add truthful calculator and portfolio context to AI discovery and site-wide discovery links.
+- [ ] Improve calculator answer sections and supported structured data, without changing its arithmetic.
+- [ ] Link relevant topics and documented experience without invented benchmarks or endorsements.
+- [ ] Verify all sitemap pages, preserve articles and URLs, and run tests.

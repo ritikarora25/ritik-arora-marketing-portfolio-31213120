@@ -28,6 +28,30 @@ export function calculateRetention(counts: CustomerCounts) {
 
 export const RETENTION_PATH = "/tools/retention-calculator";
 
+export const RETENTION_FORMULA = "Retention = (E − N) ÷ S × 100";
+export const RETENTION_PROJECTION_NOTE =
+  "The chart assumes the measured rate holds each month. Use it as a monthly projection only when your input period is one month. A quarterly or annual rate represents quarters or years, not months. This is a constant-rate illustration, not a forecast of actual customer behaviour.";
+
+export const retentionQuestions = [
+  {
+    id: "retention-versus-churn",
+    question: "What is the difference between customer retention and churn?",
+    answer:
+      "Customer retention is the share of starting customers still active at period end. Customer churn is the share of that same starting cohort lost during the period. For this calculator, retention and churn add up to 100%; neither measures revenue expansion.",
+  },
+  {
+    id: "new-customer-count",
+    question: "Which new customers should I subtract when calculating retention?",
+    answer:
+      "Subtract only customers acquired during the measured period who are still active at its end. Do not subtract every signup or purchase. Exclude older reactivated customers from the starting cohort and use the same definition of active for all three counts.",
+  },
+  {
+    id: "retention-projection-period",
+    question: "Can a retention rate predict customers remaining after 3, 6 or 12 months?",
+    answer: RETENTION_PROJECTION_NOTE,
+  },
+] as const;
+
 export const PROJECTION_PERIODS = [1, 3, 6, 12] as const;
 
 /** Compounds one period's retention rate across later periods (constant-decay baseline). */

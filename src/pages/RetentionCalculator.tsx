@@ -7,6 +7,9 @@ import {
   calculateRetention,
   projectRetention,
   type CustomerCounts,
+  RETENTION_FORMULA,
+  RETENTION_PROJECTION_NOTE,
+  retentionQuestions,
 } from "@/lib/retention-calculator";
 
 const example: CustomerCounts = { start: "1000", newCustomers: "200", end: "1100" };
@@ -43,7 +46,7 @@ export default function RetentionCalculator() {
     if (!valid) return;
     try {
       await navigator.clipboard.writeText(
-        `Customer retention: ${percent(result.retention)}\nCustomer churn: ${percent(result.churn)}\nRetained: ${result.retained}\nLost: ${result.lost}\nStarting: ${counts.start}; new still active: ${counts.newCustomers}; ending: ${counts.end}\nFormula: (ending - new still active) / starting × 100`,
+        `Customer retention: ${percent(result.retention)}\nCustomer churn: ${percent(result.churn)}\nRetained: ${result.retained}\nLost: ${result.lost}\nStarting: ${counts.start}; new still active: ${counts.newCustomers}; ending: ${counts.end}\n${RETENTION_FORMULA}\nS = starting customers; E = ending customers; N = new customers still active at period end.\nProjection note: ${RETENTION_PROJECTION_NOTE}`,
       );
       setCopied(true);
       setCopyError(false);
@@ -202,10 +205,7 @@ export default function RetentionCalculator() {
                       </li>
                     ))}
                   </ul>
-                  <p>
-                    Treats your result as a monthly rate and compounds it. Real cohorts usually drop
-                    fastest early, then flatten.
-                  </p>
+                  <p>{RETENTION_PROJECTION_NOTE}</p>
                 </div>
                 <MagneticButton
                   as="button"
@@ -235,7 +235,7 @@ export default function RetentionCalculator() {
         <div className="retention-notes">
           <section>
             <h2>How to calculate retention rate</h2>
-            <p className="retention-formula">Retention = (E − N) ÷ S × 100</p>
+            <p className="retention-formula">{RETENTION_FORMULA}</p>
             <p>
               Subtract new customers still active at the end from total ending customers. Divide by
               starting customers and multiply by 100. Churn is 100% minus retention.
@@ -262,6 +262,15 @@ export default function RetentionCalculator() {
             </p>
           </section>
         </div>
+        <section className="retention-reading" aria-labelledby="retention-questions">
+          <h2 id="retention-questions">Customer retention calculation questions</h2>
+          {retentionQuestions.map((item) => (
+            <section key={item.id} aria-labelledby={item.id}>
+              <h3 id={item.id}>{item.question}</h3>
+              <p>{item.answer}</p>
+            </section>
+          ))}
+        </section>
         <section className="retention-reading">
           <h2>Behind the numbers</h2>
           <div>

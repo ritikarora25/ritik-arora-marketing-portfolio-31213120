@@ -1,3 +1,5 @@
+import { marketingEntities } from "./marketing-entities";
+
 export const profileJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -54,12 +56,12 @@ export const profileJsonLd = {
     knowsAbout: [
       "Growth Marketing",
       "Retention Marketing",
-      "CRM",
+      marketingEntities.crm,
       "Customer Lifecycle Management",
       "Marketing Automation",
       "Customer Engagement",
-      "Customer Retention",
-      "Product Marketing",
+      marketingEntities.retention,
+      marketingEntities.productMarketing,
       "AI for Marketing",
       "Customer Experience",
     ],

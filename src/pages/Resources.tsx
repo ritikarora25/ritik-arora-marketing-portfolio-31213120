@@ -3,6 +3,7 @@ import { Link } from "@/lib/router-compat";
 import { thoughts } from "@/data/thoughts";
 import { RETENTION_PATH } from "@/lib/retention-calculator";
 import { PRODUCT_MARKETING_PATH, productMarketingCategories } from "@/lib/product-marketing";
+import { stageCompanies, stageCopy } from "@/data/journey";
 
 const featuredNotes = ["growth-marketing-audit-checklist", "marketing-glossary"]
   .map((slug) => thoughts.find((t) => t.slug === slug))
@@ -86,6 +87,33 @@ export default function Resources() {
             </Link>
           </article>
         </div>
+        <section className="retention-reading" aria-labelledby="resources-experience">
+          <h2 id="resources-experience">Experience behind these resources</h2>
+          <p>
+            These resources connect to Ritik Arora’s work across Acquire → Activate → Engage →
+            Retain → Monetize. The five stages organise the portfolio; they are not a proprietary or
+            independently validated methodology.
+          </p>
+          {(["engage", "monetize"] as const).map((stage) => (
+            <section key={stage} aria-labelledby={`resource-proof-${stage}`}>
+              <h3 id={`resource-proof-${stage}`}>{stageCompanies[stage].co}</h3>
+              <p>{stageCopy[stage].ran.default}</p>
+              <p>Reported outcome: {stageCopy[stage].moved.default}</p>
+            </section>
+          ))}
+          <p>
+            These are reported portfolio outcomes, not controlled experiments, industry benchmarks
+            or promises of future results. Company mentions describe work context, not endorsements.
+          </p>
+          <div>
+            <Link to="/#journey" aria-label="Read the portfolio experience">
+              Read the portfolio experience →
+            </Link>
+            <Link to="/#toolkit" aria-label="View the marketing toolkit">
+              View the marketing toolkit →
+            </Link>
+          </div>
+        </section>
       </section>
     </PortfolioLayout>
   );

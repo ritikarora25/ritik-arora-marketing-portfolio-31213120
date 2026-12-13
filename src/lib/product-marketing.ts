@@ -1,4 +1,6 @@
 import { SITE, pageMeta } from "./seo";
+import { marketingEntities } from "./marketing-entities";
+import { profileJsonLd } from "./profile-jsonld";
 
 export const PRODUCT_MARKETING_PATH = "/product-marketing";
 export const UNDERSTANDING_PM_PATH = `${PRODUCT_MARKETING_PATH}/understanding`;
@@ -64,7 +66,7 @@ export function productMarketingGuideHead(
               inLanguage: "en",
               isPartOf: { "@id": `${SITE}/#website` },
               author: { "@id": `${SITE}/#person` },
-              about: { "@type": "Thing", name: "Product marketing" },
+              about: marketingEntities.productMarketing,
               breadcrumb: { "@id": `${url}#breadcrumbs` },
             },
             {
@@ -78,6 +80,7 @@ export function productMarketingGuideHead(
                 item: `${SITE}${item.path}`,
               })),
             },
+            profileJsonLd.mainEntity,
           ],
         }),
       },

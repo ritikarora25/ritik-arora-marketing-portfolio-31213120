@@ -30,6 +30,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico" },
       {
         rel: "alternate",
+        type: "text/plain",
+        title: "Ritik Arora — AI reading guide",
+        href: "/llms.txt",
+      },
+      {
+        rel: "alternate",
+        type: "text/plain",
+        title: "Ritik Arora — Full text context",
+        href: "/llms-full.txt",
+      },
+      {
+        rel: "alternate",
         type: "application/rss+xml",
         title: "Ritik Arora — Thoughts",
         href: "https://ritik-arora-marketing-portfolio.lovable.app/rss.xml",

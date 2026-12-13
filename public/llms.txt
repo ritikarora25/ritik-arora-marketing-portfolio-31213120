@@ -14,6 +14,11 @@ Ritik's work is organised around the growth funnel: Acquire, Activate, Engage, R
 - [Retention & Churn Calculator](https://ritik-arora-marketing-portfolio.lovable.app/tools/retention-calculator): Customer rates and cohort projections.
 - [Notes on CRM, Retention & Growth](https://ritik-arora-marketing-portfolio.lovable.app/thoughts): Field notes on CRM, lifecycle, retention and product marketing. Existing Thoughts URLs are unchanged.
 
+## Tools
+
+- [Retention & Churn Calculator](https://ritik-arora-marketing-portfolio.lovable.app/tools/retention-calculator): Free browser tool, not a calculation API. Inputs are starting active customers (S > 0), ending active customers (E) and new customers still active at period end (N). Use non-negative whole counts from one period and one definition of active. Retained = E − N; retention = (E − N) / S × 100; churn = 100 − retention. N cannot exceed E and retained cannot exceed S. Projection = (retention / 100)^t; month labels apply only to monthly input rates, not quarterly or annual rates. Projections are illustrations, not forecasts.
+- [Calculator formulas and portfolio context](https://ritik-arora-marketing-portfolio.lovable.app/llms-full.txt): Input definitions, a worked example, projection assumptions, customer retention questions and portfolio experience with source URLs. Reported outcomes are not independent benchmarks or controlled experiments.
+
 ## Notes
 
 - [LTV vs CLV: the real difference in marketing](https://ritik-arora-marketing-portfolio.lovable.app/thoughts/ltv-vs-clv): Why the acronyms are usually interchangeable, and how revenue, margin, customer segments and time horizons change marketing decisions.
@@ -30,6 +35,6 @@ Ritik's work is organised around the growth funnel: Acquire, Activate, Engage, R
 
 ## Optional
 
-- [Full article text](https://ritik-arora-marketing-portfolio.lovable.app/llms-full.txt): All Notes articles in plain markdown.
+- [Full article text](https://ritik-arora-marketing-portfolio.lovable.app/llms-full.txt): Notes and the Product Marketing guide in plain markdown, plus calculator assumptions and reported portfolio experience.
 - [Resume (PDF)](https://ritik-arora-marketing-portfolio.lovable.app/ritik-arora-resume.pdf): Work history.
 - [LinkedIn](https://www.linkedin.com/in/ritikarora25/): Profile.

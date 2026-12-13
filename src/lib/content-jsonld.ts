@@ -2,6 +2,7 @@ import { allGlossaryTerms, termSlug } from "@/data/glossary";
 import type { Thought } from "@/data/thoughts";
 import { profileJsonLd } from "@/lib/profile-jsonld";
 import { SITE, articleCover } from "@/lib/seo";
+import { articleTopics } from "@/lib/marketing-entities";
 
 export const websiteJsonLd = {
   "@type": "WebSite",
@@ -91,6 +92,9 @@ export function articleJsonLd(post: Thought) {
         datePublished: post.date,
         ...(post.updated ? { dateModified: post.updated } : {}),
         keywords: post.tags.join(", "),
+        ...(articleTopics(post.slug, post.tags).length
+          ? { about: articleTopics(post.slug, post.tags) }
+          : {}),
         inLanguage: "en",
         author: { "@type": "Person", "@id": person["@id"], name: person.name, url: person.url },
         publisher: { "@id": person["@id"] },
