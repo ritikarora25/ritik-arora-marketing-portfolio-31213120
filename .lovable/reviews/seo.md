@@ -2,6 +2,8 @@
 
 1 finding is failing; 14 are passing.
 
+These stored results are stale and have not been verified against the latest site. The failing finding describes insufficient evidence for a growth recommendation, not a confirmed technical SEO error.
+
 | Finding | Level | State |
 | --- | --- | --- |
 | No specific growth action is supported yet | low | failing |
