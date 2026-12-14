@@ -262,7 +262,10 @@ export default function RetentionCalculator() {
             </p>
           </section>
         </div>
-        <section className="retention-reading" aria-labelledby="retention-questions">
+        <section
+          className="retention-reading retrieval-sections"
+          aria-labelledby="retention-questions"
+        >
           <h2 id="retention-questions">Customer retention calculation questions</h2>
           {retentionQuestions.map((item) => (
             <section key={item.id} aria-labelledby={item.id}>

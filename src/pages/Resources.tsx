@@ -87,7 +87,10 @@ export default function Resources() {
             </Link>
           </article>
         </div>
-        <section className="retention-reading" aria-labelledby="resources-experience">
+        <section
+          className="retention-reading retrieval-sections"
+          aria-labelledby="resources-experience"
+        >
           <h2 id="resources-experience">Experience behind these resources</h2>
           <p>
             These resources connect to Ritik Arora’s work across Acquire → Activate → Engage →

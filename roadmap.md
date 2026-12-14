@@ -25,7 +25,7 @@
 
 ## Search and AI retrieval improvements
 
-- [ ] Add truthful calculator and portfolio context to AI discovery and site-wide discovery links.
-- [ ] Improve calculator answer sections and supported structured data, without changing its arithmetic.
-- [ ] Link relevant topics and documented experience without invented benchmarks or endorsements.
-- [ ] Verify all sitemap pages, preserve articles and URLs, and run tests.
+- [x] Add truthful calculator and portfolio context to AI discovery and site-wide discovery links.
+- [x] Improve calculator answer sections and supported structured data, without changing its arithmetic.
+- [x] Link relevant topics and documented experience without invented benchmarks or endorsements.
+- [x] Verify all sitemap pages, preserve articles and URLs, and run tests.

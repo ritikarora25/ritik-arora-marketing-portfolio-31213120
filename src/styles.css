@@ -2249,6 +2249,30 @@ li:target {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.retrieval-sections {
+  margin-top: 36px;
+  padding-bottom: 28px;
+  max-width: 860px;
+}
+.retrieval-sections h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+.retrieval-sections section {
+  margin: 24px 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--line);
+}
+.retrieval-sections h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.retrieval-sections p {
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
 @media (max-width: 760px) {
   .topbar-inner {
     flex-wrap: wrap;
