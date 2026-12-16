@@ -24,4 +24,4 @@
 - Keep the Understanding Product Marketing markdown export aligned with its editorial page and append it as a separate field-guide section in llms-full.txt, so AI readers receive the guide without moving or duplicating Notes.
 - Keep topic identities in marketing-entities.ts and derive retrieval-context.ts from documented portfolio copy and calculator assumptions; never invent benchmarks, endorsements or executable APIs from metadata.
 - Root alternate links describe the existing plain-text AI reading resources, not a standardized AI discovery guarantee; calculator actions describe only the supported browser interface.
-- Render the homepage headline as plain text and keep promotional resource navigation out of StageCard so experience remains resume-focused.
+- Render the homepage headline without per-word animation spans, with semantic emphasis for its closing phrase, and keep promotional resource navigation out of StageCard so experience remains resume-focused.

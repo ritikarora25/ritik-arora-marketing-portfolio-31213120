@@ -91,8 +91,7 @@ const PortfolioHero = ({ persona, setPersona }: Props) => {
       <div className="hero-grid">
         <div className="hero-copy">
           <h1 id="heroH1" ref={h1Ref}>
-            Ritik Arora, growth &amp; retention marketer — CRM, lifecycle and product journeys that
-            turn users into repeat customers.
+            I make users come back — <em>and turn that into growth.</em>
           </h1>
           <p className="hero-sub">
             Growth marketer, 5+ years across brand, CRM, retention and product — from Stupa to Freo,

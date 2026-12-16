@@ -2,8 +2,8 @@
 
 ## Homepage presentation
 
-- [ ] Render the requested headline uniformly and remove promotional links from experience cards.
-- [ ] Verify the headline and all five experience cards on desktop and mobile, and run tests.
+- [x] Restore the original short headline (Option A) and keep promotional links out of experience cards.
+- [x] Verify the headline and all five experience cards on desktop and mobile, and run tests.
 
 - [x] Create the marketing-focused LTV vs CLV article with a cover and contextual links.
 - [x] Verify article rendering, metadata, discovery outputs, and existing article preservation.
