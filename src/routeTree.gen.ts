@@ -15,6 +15,7 @@ import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ProductMarketingIndexRouteImport } from './routes/product-marketing/index'
+import { Route as ProductMarketingIndustriesRouteImport } from './routes/product-marketing/industries'
 import { Route as ProductMarketingUnderstandingRouteImport } from './routes/product-marketing/understanding'
 import { Route as ThoughtsIndexRouteImport } from './routes/thoughts/index'
 import { Route as ThoughtsSlugRouteImport } from './routes/thoughts/$slug'
@@ -51,6 +52,12 @@ const ProductMarketingIndexRoute = ProductMarketingIndexRouteImport.update({
   path: '/product-marketing/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductMarketingIndustriesRoute =
+  ProductMarketingIndustriesRouteImport.update({
+    id: '/product-marketing/industries',
+    path: '/product-marketing/industries',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProductMarketingUnderstandingRoute =
   ProductMarketingUnderstandingRouteImport.update({
     id: '/product-marketing/understanding',
@@ -85,6 +92,7 @@ export interface FileRoutesByFullPath {
   '/resources': typeof ResourcesRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/product-marketing/industries': typeof ProductMarketingIndustriesRoute
   '/product-marketing/understanding': typeof ProductMarketingUnderstandingRoute
   '/thoughts/$slug': typeof ThoughtsSlugRoute
   '/tools/retention-calculator': typeof ToolsRetentionCalculatorRoute
@@ -98,6 +106,7 @@ export interface FileRoutesByTo {
   '/resources': typeof ResourcesRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/product-marketing/industries': typeof ProductMarketingIndustriesRoute
   '/product-marketing/understanding': typeof ProductMarketingUnderstandingRoute
   '/thoughts/$slug': typeof ThoughtsSlugRoute
   '/tools/retention-calculator': typeof ToolsRetentionCalculatorRoute
@@ -112,6 +121,7 @@ export interface FileRoutesById {
   '/resources': typeof ResourcesRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/product-marketing/industries': typeof ProductMarketingIndustriesRoute
   '/product-marketing/understanding': typeof ProductMarketingUnderstandingRoute
   '/thoughts/$slug': typeof ThoughtsSlugRoute
   '/tools/retention-calculator': typeof ToolsRetentionCalculatorRoute
@@ -127,6 +137,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/rss.xml'
     | '/sitemap.xml'
+    | '/product-marketing/industries'
     | '/product-marketing/understanding'
     | '/thoughts/$slug'
     | '/tools/retention-calculator'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/rss.xml'
     | '/sitemap.xml'
+    | '/product-marketing/industries'
     | '/product-marketing/understanding'
     | '/thoughts/$slug'
     | '/tools/retention-calculator'
@@ -153,6 +165,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/rss.xml'
     | '/sitemap.xml'
+    | '/product-marketing/industries'
     | '/product-marketing/understanding'
     | '/thoughts/$slug'
     | '/tools/retention-calculator'
@@ -167,6 +180,7 @@ export interface RootRouteChildren {
   ResourcesRoute: typeof ResourcesRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ProductMarketingIndustriesRoute: typeof ProductMarketingIndustriesRoute
   ProductMarketingUnderstandingRoute: typeof ProductMarketingUnderstandingRoute
   ThoughtsSlugRoute: typeof ThoughtsSlugRoute
   ToolsRetentionCalculatorRoute: typeof ToolsRetentionCalculatorRoute
@@ -219,6 +233,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductMarketingIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/product-marketing/industries': {
+      id: '/product-marketing/industries'
+      path: '/product-marketing/industries'
+      fullPath: '/product-marketing/industries'
+      preLoaderRoute: typeof ProductMarketingIndustriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/product-marketing/understanding': {
       id: '/product-marketing/understanding'
       path: '/product-marketing/understanding'
@@ -263,6 +284,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesRoute: ResourcesRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ProductMarketingIndustriesRoute: ProductMarketingIndustriesRoute,
   ProductMarketingUnderstandingRoute: ProductMarketingUnderstandingRoute,
   ThoughtsSlugRoute: ThoughtsSlugRoute,
   ToolsRetentionCalculatorRoute: ToolsRetentionCalculatorRoute,

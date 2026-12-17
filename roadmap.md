@@ -34,3 +34,10 @@
 - [x] Improve calculator answer sections and supported structured data, without changing its arithmetic.
 - [x] Link relevant topics and documented experience without invented benchmarks or endorsements.
 - [x] Verify all sitemap pages, preserve articles and URLs, and run tests.
+
+## Product Marketing by Industry guide
+
+- [x] Review sources and correct the six industry examples without inventing benchmarks.
+- [x] Add /product-marketing/industries with comparison, questions and contextual links.
+- [x] Update sitemap, IndexNow and both AI reading resources.
+- [x] Verify metadata, anchors, navigation, mobile layout and tests.

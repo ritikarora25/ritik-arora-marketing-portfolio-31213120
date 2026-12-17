@@ -25,3 +25,5 @@
 - Keep topic identities in marketing-entities.ts and derive retrieval-context.ts from documented portfolio copy and calculator assumptions; never invent benchmarks, endorsements or executable APIs from metadata.
 - Root alternate links describe the existing plain-text AI reading resources, not a standardized AI discovery guarantee; calculator actions describe only the supported browser interface.
 - Render the homepage headline without per-word animation spans, with semantic emphasis for its closing phrase, and keep promotional resource navigation out of StageCard so experience remains resume-focused.
+
+- Keep the fixed Industry guide content in src/data/product-marketing-industries.ts and derive its page and plain-text export from that single source so evidence, caveats and comparisons cannot drift.

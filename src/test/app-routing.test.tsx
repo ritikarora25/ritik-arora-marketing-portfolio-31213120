@@ -12,6 +12,7 @@ describe("App routing", () => {
     ["/resources", "/resources"],
     ["/product-marketing", "/product-marketing/"],
     ["/product-marketing/understanding", "/product-marketing/understanding"],
+    ["/product-marketing/industries", "/product-marketing/industries"],
     ["/tools", "/tools/"],
     ["/thoughts", "/thoughts/"],
     ["/tools/retention-calculator", "/tools/retention-calculator"],

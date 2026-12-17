@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import PortfolioLayout from "@/components/PortfolioLayout";
 import { Link } from "@/lib/router-compat";
-import { PRODUCT_MARKETING_PATH } from "@/lib/product-marketing";
+import { INDUSTRIES_PM_PATH, PRODUCT_MARKETING_PATH } from "@/lib/product-marketing";
 
 const MCKINSEY =
   "https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/the-growing-importance-of-software-product-marketing-managers";
@@ -973,6 +973,11 @@ export default function UnderstandingProductMarketing() {
                 ))}
               </ol>
               <h3>Related reading on this portfolio</h3>
+              <p>
+                <Link to={INDUSTRIES_PM_PATH}>
+                  Product Marketing by Industry: six real examples
+                </Link>
+              </p>
               <p>
                 <Link to="/thoughts/what-does-a-product-marketer-do">
                   What do your buyers know about your product before talking to sales?

@@ -4,13 +4,17 @@ import { profileJsonLd } from "./profile-jsonld";
 
 export const PRODUCT_MARKETING_PATH = "/product-marketing";
 export const UNDERSTANDING_PM_PATH = `${PRODUCT_MARKETING_PATH}/understanding`;
+export const INDUSTRIES_PM_PATH = `${PRODUCT_MARKETING_PATH}/industries`;
+export const INDUSTRIES_PM_TITLE = "Product Marketing by Industry: 6 Real Examples | Ritik Arora";
+export const INDUSTRIES_PM_DESCRIPTION =
+  "How product marketing differs across B2B SaaS, fintech, e-commerce, healthcare, D2C and gaming, with six real examples, practical metrics and common pitfalls.";
 
 export type ProductMarketingCategory = { number: string; name: string; path?: string };
 
 // A category gets a path only once its page is published.
 export const productMarketingCategories: readonly ProductMarketingCategory[] = [
   { number: "01", name: "Understanding Product Marketing", path: UNDERSTANDING_PM_PATH },
-  { number: "02", name: "Product Marketing by Industry" },
+  { number: "02", name: "Product Marketing by Industry", path: INDUSTRIES_PM_PATH },
   { number: "03", name: "Career & Learning" },
   { number: "04", name: "Research & Perspectives" },
 ];

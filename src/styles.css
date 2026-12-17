@@ -2987,3 +2987,33 @@ li:target {
     margin-bottom: 40px;
   }
 }
+
+/* Product Marketing by Industry: reuse the field guide, not a card directory. */
+.industry-summary {
+  max-width: 900px;
+  color: var(--upm-text);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.industry-summary p:last-child {
+  margin-bottom: 0;
+}
+.upm-body .industry-example h3 {
+  margin-top: 0;
+}
+.industry-citations {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  margin: 0 0 18px;
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+.industry-citations a,
+.industries-guide .upm-sources a {
+  overflow-wrap: anywhere;
+}
+.industry-table .thought-table {
+  min-width: 1220px;
+}

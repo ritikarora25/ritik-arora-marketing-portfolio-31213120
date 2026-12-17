@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import {
+  INDUSTRIES_PM_PATH,
   PRODUCT_MARKETING_PATH,
   UNDERSTANDING_PM_DESCRIPTION,
   UNDERSTANDING_PM_PATH,
@@ -15,22 +16,27 @@ import { indexNowUrls } from "@/lib/indexnow";
 import { llmsFullText } from "@/routes/llms-full[.]txt";
 import { sitemapXml } from "../../scripts/sitemap-xml";
 
+const industriesUrl = `${SITE}${INDUSTRIES_PM_PATH}`;
 const guideUrl = `${SITE}/product-marketing/understanding`;
 
 describe("Product Marketing hub discovery", () => {
-  it("links only the published category and leaves the other three unlinked", () => {
+  it("links the two available categories and leaves the other two unlinked", () => {
     expect(productMarketingCategories).toHaveLength(4);
     expect(productMarketingCategories.map((category) => category.path)).toEqual([
       "/product-marketing/understanding",
-      undefined,
+      INDUSTRIES_PM_PATH,
       undefined,
       undefined,
     ]);
-    expect(productMarketingPaths).toEqual([PRODUCT_MARKETING_PATH, UNDERSTANDING_PM_PATH]);
+    expect(productMarketingPaths).toEqual([
+      PRODUCT_MARKETING_PATH,
+      UNDERSTANDING_PM_PATH,
+      INDUSTRIES_PM_PATH,
+    ]);
   });
 
   it("lists the hub and the guide, and no unfinished pages, in IndexNow and the sitemap", () => {
-    const published = [`${SITE}/product-marketing`, guideUrl];
+    const published = [`${SITE}/product-marketing`, guideUrl, industriesUrl];
     expect(indexNowUrls().filter((url) => url.includes("/product-marketing"))).toEqual(published);
     const xml = sitemapXml([], "");
     const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
