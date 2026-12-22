@@ -41,3 +41,10 @@
 - [x] Add /product-marketing/industries with comparison, questions and contextual links.
 - [x] Update sitemap, IndexNow and both AI reading resources.
 - [x] Verify metadata, anchors, navigation, mobile layout and tests.
+
+## Retention calculator search relevance and interactions
+
+- [x] Check existing inputs, validation, examples and copying before changes.
+- [x] Align the heading and search snippet with customer retention rate queries.
+- [x] Add matching measurement/projection periods and actionable result guidance.
+- [x] Verify desktop/mobile interactions, clipboard, metadata and tests.

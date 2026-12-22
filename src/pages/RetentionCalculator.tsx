@@ -8,7 +8,12 @@ import {
   projectRetention,
   type CustomerCounts,
   RETENTION_FORMULA,
-  RETENTION_PROJECTION_NOTE,
+  MEASUREMENT_PERIODS,
+  type MeasurementPeriod,
+  projectionLabel,
+  projectionNote,
+  retentionEquation,
+  retentionResultsText,
   retentionQuestions,
 } from "@/lib/retention-calculator";
 
@@ -37,6 +42,7 @@ const percent = (value: number) => `${value.toLocaleString("en", { maximumFracti
 
 export default function RetentionCalculator() {
   const [counts, setCounts] = useState<CustomerCounts>(example);
+  const [period, setPeriod] = useState<MeasurementPeriod>("month");
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const result = calculateRetention(counts);
@@ -45,9 +51,7 @@ export default function RetentionCalculator() {
   async function copyResults() {
     if (!valid) return;
     try {
-      await navigator.clipboard.writeText(
-        `Customer retention: ${percent(result.retention)}\nCustomer churn: ${percent(result.churn)}\nRetained: ${result.retained}\nLost: ${result.lost}\nStarting: ${counts.start}; new still active: ${counts.newCustomers}; ending: ${counts.end}\n${RETENTION_FORMULA}\nS = starting customers; E = ending customers; N = new customers still active at period end.\nProjection note: ${RETENTION_PROJECTION_NOTE}`,
-      );
+      await navigator.clipboard.writeText(retentionResultsText(counts, period));
       setCopied(true);
       setCopyError(false);
     } catch {
@@ -59,11 +63,7 @@ export default function RetentionCalculator() {
     <PortfolioLayout>
       <section className="wrap retention-page">
         <p className="retention-eyebrow">Growth tools / Retain</p>
-        <h1>
-          Retention & Churn
-          <br />
-          Rate Calculator
-        </h1>
+        <h1>Customer Retention Rate Calculator</h1>
         <p className="retention-intro">
           How many customers stayed? How many left? Measure customer retention and churn for the
           same period.
@@ -75,6 +75,30 @@ export default function RetentionCalculator() {
               <h2>Your customer counts</h2>
               <span>One period. One definition.</span>
             </div>
+            <fieldset className="retention-period" aria-describedby="period-hint">
+              <legend>Measurement period</legend>
+              <div>
+                {MEASUREMENT_PERIODS.map((unit) => (
+                  <label key={unit}>
+                    <input
+                      type="radio"
+                      name="measurement-period"
+                      value={unit}
+                      checked={period === unit}
+                      onChange={() => {
+                        setPeriod(unit);
+                        setCopied(false);
+                        setCopyError(false);
+                      }}
+                    />
+                    {unit === "month" ? "Monthly" : unit === "quarter" ? "Quarterly" : "Annual"}
+                  </label>
+                ))}
+              </div>
+              <p id="period-hint">
+                Use counts from one complete {period}. Projections repeat that same period.
+              </p>
+            </fieldset>
             {fields.map((field) => (
               <div className="retention-field" key={field.key}>
                 <label htmlFor={`count-${field.key}`}>
@@ -89,7 +113,8 @@ export default function RetentionCalculator() {
                   step="1"
                   value={counts[field.key]}
                   aria-label={field.label}
-                  aria-describedby={`hint-${field.key}`}
+                  aria-invalid={!valid}
+                  aria-describedby={`hint-${field.key}${valid ? "" : " retention-error"}`}
                   onChange={(event) => {
                     setCounts({ ...counts, [field.key]: event.target.value });
                     setCopied(false);
@@ -181,31 +206,26 @@ export default function RetentionCalculator() {
                     <dd>{result.lost.toLocaleString("en")}</dd>
                   </div>
                 </dl>
-                <p className="retention-equation">
-                  ({counts.end} − {counts.newCustomers}) ÷ {counts.start} × 100 ={" "}
-                  {percent(result.retention)}
-                </p>
+                <p className="retention-equation">{retentionEquation(counts)}</p>
                 <div className="retention-projection">
-                  <h3>If this rate holds each month</h3>
+                  <h3>If this rate holds each {period}</h3>
                   <ul aria-label="Projected share of starting customers still active">
                     {projectRetention(Number(counts.start), result.retention).map((row) => (
                       <li key={row.period}>
                         <span className="retention-projection-label">
-                          {row.period === 12
-                            ? "1 year"
-                            : `${row.period} month${row.period > 1 ? "s" : ""}`}
+                          {projectionLabel(row.period, period)}
                         </span>
                         <span className="retention-projection-track" aria-hidden="true">
                           <span style={{ width: `${row.retention}%` }} />
                         </span>
                         <span className="retention-projection-value">
                           {percent(row.retention)}
-                          <small>{row.customers.toLocaleString("en")} left</small>
+                          <small>{row.customers.toLocaleString("en")} remaining</small>
                         </span>
                       </li>
                     ))}
                   </ul>
-                  <p>{RETENTION_PROJECTION_NOTE}</p>
+                  <p>{projectionNote(period)}</p>
                 </div>
                 <MagneticButton
                   as="button"
@@ -225,7 +245,7 @@ export default function RetentionCalculator() {
               </>
             ) : (
               <div className="retention-empty">
-                <p>{result.error}</p>
+                <p id="retention-error">{result.error}</p>
                 <span>Results appear when the counts form a valid customer cohort.</span>
               </div>
             )}
@@ -262,6 +282,25 @@ export default function RetentionCalculator() {
             </p>
           </section>
         </div>
+        <section className="retention-reading" aria-labelledby="interpret-retention">
+          <h2 id="interpret-retention">What should I do with this result?</h2>
+          <p>
+            There is no universal “good” customer retention rate. Compare the same customer group,
+            active-customer definition and complete measurement period before deciding what changed.
+            Use your own previous comparable periods as a baseline, not an unrelated industry
+            average.
+          </p>
+          <p>
+            For subscriptions, define active using your subscription status. For repeat-purchase
+            businesses, define a purchase window that fits the normal buying cycle: a customer who
+            has not bought this month is not necessarily lost. Investigate when and why customers
+            leave before choosing a reminder, onboarding change or reactivation campaign.
+          </p>
+          <p>
+            If you acquired 250 customers but only 200 remain active at period end, enter 200 as N.
+            The other 50 were never part of your starting cohort and should not inflate its churn.
+          </p>
+        </section>
         <section
           className="retention-reading retrieval-sections"
           aria-labelledby="retention-questions"

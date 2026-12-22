@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { projectRetention, calculateRetention } from "@/lib/retention-calculator";
+import {
+  projectRetention,
+  calculateRetention,
+  projectionLabel,
+  projectionNote,
+  retentionEquation,
+  retentionResultsText,
+} from "@/lib/retention-calculator";
 
 describe("Customer retention and churn", () => {
   it("excludes new active customers from the starting cohort", () => {
@@ -48,5 +55,30 @@ describe("projectRetention", () => {
   it("keeps everyone at 100% and no one at 0%", () => {
     expect(projectRetention(50, 100).every((r) => r.customers === 50)).toBe(true);
     expect(projectRetention(50, 0).every((r) => r.customers === 0)).toBe(true);
+  });
+});
+
+describe("Measurement period consistency", () => {
+  const counts = { start: "1000", newCustomers: "200", end: "1100" };
+  it.each(["month", "quarter", "year"] as const)(
+    "copies the same equation and %s assumptions as the screen",
+    (unit) => {
+      const text = retentionResultsText(counts, unit);
+      expect(text).toContain(retentionEquation(counts));
+      expect(retentionEquation(counts)).toBe("(1100 − 200) ÷ 1000 × 100 = 90%");
+      expect(text).toContain(projectionNote(unit));
+      expect(text).toContain(`Measured period: 1 ${unit}`);
+      expect(text).toContain(`${projectionLabel(3, unit)}: 72.9%, 729 customers remaining`);
+      expect(text).toContain(`${projectionLabel(12, unit)}: 28.24%, 282 customers remaining`);
+    },
+  );
+  it("keeps quarterly and annual horizons in their original units", () => {
+    expect(projectionLabel(12, "month")).toBe("1 year");
+    expect(projectionLabel(1, "quarter")).toBe("1 quarter");
+    expect(projectionLabel(12, "quarter")).toBe("12 quarters");
+    expect(projectionLabel(12, "year")).toBe("12 years");
+  });
+  it("does not copy invalid calculations", () => {
+    expect(retentionResultsText({ ...counts, start: "0" }, "month")).toBe("");
   });
 });

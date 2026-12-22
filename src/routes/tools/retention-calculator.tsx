@@ -8,9 +8,9 @@ import { profileJsonLd } from "@/lib/profile-jsonld";
 export const Route = createFileRoute("/tools/retention-calculator")({
   head: () => ({
     meta: pageMeta({
-      title: "Free Customer Retention & Churn Rate Calculator | Ritik Arora",
+      title: "Customer Retention Rate Calculator — Churn & Projections",
       description:
-        "Calculate customer retention and churn rates for any period. Enter starting, new and ending customer counts to see percentages, retained customers and formulas.",
+        "Calculate customer retention and churn from customer counts. Choose monthly, quarterly or annual periods, compare cohort projections and copy your results.",
       path: RETENTION_PATH,
     }).filter(
       (tag) =>
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/tools/retention-calculator")({
             {
               "@type": "WebApplication",
               "@id": `${SITE}${RETENTION_PATH}#application`,
-              name: "Retention & Churn Rate Calculator",
+              name: "Customer Retention Rate Calculator",
               url: `${SITE}${RETENTION_PATH}`,
               applicationCategory: "BusinessApplication",
               operatingSystem: "Any",
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/tools/retention-calculator")({
               featureList: [
                 "Customer retention and churn percentages",
                 "Retained and lost starting customers",
-                "Constant monthly-rate illustrations for 1, 3, 6 and 12 months",
+                "Constant-rate illustrations for 1, 3, 6 and 12 selected periods",
                 "Copy results with formula and assumptions",
               ],
               potentialAction: {
@@ -66,7 +66,7 @@ export const Route = createFileRoute("/tools/retention-calculator")({
                 {
                   "@type": "ListItem",
                   position: 2,
-                  name: "Retention & Churn Rate Calculator",
+                  name: "Customer Retention Rate Calculator",
                   item: `${SITE}${RETENTION_PATH}`,
                 },
               ],

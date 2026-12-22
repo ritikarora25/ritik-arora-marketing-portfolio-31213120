@@ -2094,6 +2094,44 @@ li:target {
   color: var(--muted-foreground);
   font-size: 0.8rem;
 }
+.retention-period {
+  border: 0;
+  padding: 0;
+  margin: 0 0 26px;
+  min-width: 0;
+}
+.retention-period legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.retention-period > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.retention-period label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.retention-period input {
+  accent-color: var(--indigo);
+  width: 18px;
+  height: 18px;
+}
+.retention-period input:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 3px;
+}
+.retention-period p {
+  font-size: 0.78rem;
+  color: var(--muted-foreground);
+  margin-top: 8px;
+}
 .retention-field {
   margin-bottom: 22px;
 }
@@ -2340,7 +2378,7 @@ li:target {
 }
 .retention-projection li {
   display: grid;
-  grid-template-columns: 70px minmax(0, 1fr) 92px;
+  grid-template-columns: 90px minmax(0, 1fr) 100px;
   align-items: center;
   gap: 10px;
 }

@@ -30,7 +30,7 @@ export const RETENTION_PATH = "/tools/retention-calculator";
 
 export const RETENTION_FORMULA = "Retention = (E − N) ÷ S × 100";
 export const RETENTION_PROJECTION_NOTE =
-  "The chart assumes the measured rate holds each month. Use it as a monthly projection only when your input period is one month. A quarterly or annual rate represents quarters or years, not months. This is a constant-rate illustration, not a forecast of actual customer behaviour.";
+  "Choose the period your counts cover: one month, quarter or year. The chart repeats that period’s retention rate; a quarterly or annual rate represents quarters or years, not months. This is a constant-rate illustration, not a forecast of actual customer behaviour.";
 
 export const retentionQuestions = [
   {
@@ -61,4 +61,44 @@ export function projectRetention(start: number, retention: number, periods = PRO
     const share = rate ** period;
     return { period, retention: share * 100, customers: Math.round(start * share) };
   });
+}
+
+export const MEASUREMENT_PERIODS = ["month", "quarter", "year"] as const;
+export type MeasurementPeriod = (typeof MEASUREMENT_PERIODS)[number];
+
+export function projectionLabel(periods: number, unit: MeasurementPeriod) {
+  if (unit === "month" && periods === 12) return "1 year";
+  return `${periods} ${unit}${periods === 1 ? "" : "s"}`;
+}
+
+export function projectionNote(unit: MeasurementPeriod) {
+  return `The chart assumes the measured rate holds each ${unit}. Each step is one ${unit}, not a converted monthly rate. This is a constant-rate illustration, not a forecast of actual customer behaviour.`;
+}
+
+export function retentionEquation(counts: CustomerCounts) {
+  const result = calculateRetention(counts);
+  if (result.error !== undefined) return "";
+  return `(${counts.end} − ${counts.newCustomers}) ÷ ${counts.start} × 100 = ${result.retention.toLocaleString("en", { maximumFractionDigits: 2 })}%`;
+}
+
+export function retentionResultsText(counts: CustomerCounts, unit: MeasurementPeriod) {
+  const result = calculateRetention(counts);
+  if (result.error !== undefined) return "";
+  const percent = (value: number) => `${value.toLocaleString("en", { maximumFractionDigits: 2 })}%`;
+  return `Measured period: 1 ${unit}
+Customer retention: ${percent(result.retention)}
+Customer churn: ${percent(result.churn)}
+Retained: ${result.retained}
+Lost: ${result.lost}
+Starting: ${counts.start}; new still active: ${counts.newCustomers}; ending: ${counts.end}
+${RETENTION_FORMULA}
+${retentionEquation(counts)}
+S = starting customers; E = ending customers; N = new customers still active at period end.
+${projectRetention(Number(counts.start), result.retention)
+  .map(
+    (row) =>
+      `${projectionLabel(row.period, unit)}: ${percent(row.retention)}, ${row.customers} customers remaining`,
+  )
+  .join("\n")}
+Projection note: ${projectionNote(unit)}`;
 }
