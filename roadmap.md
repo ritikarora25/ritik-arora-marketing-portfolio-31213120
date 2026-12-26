@@ -2,6 +2,8 @@
 
 ## Homepage presentation
 
+- [x] Add subtle channel tags and workflow artifacts to all five experience cards using documented work only.
+- [x] Verify artifact hierarchy, expandable case studies and persona views on desktop/mobile, and run tests.
 - [x] Restore the original short headline (Option A) and keep promotional links out of experience cards.
 - [x] Verify the headline and all five experience cards on desktop and mobile, and run tests.
 

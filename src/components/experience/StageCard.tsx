@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { Persona, StageId } from "@/data/journey";
-import { stageCompanies, stageCopy, stageMeta, mostRelevantStage } from "@/data/journey";
+import {
+  stageArtifacts,
+  stageCompanies,
+  stageCopy,
+  stageMeta,
+  mostRelevantStage,
+} from "@/data/journey";
 
 interface Props {
   stage: StageId;
@@ -10,6 +16,7 @@ interface Props {
 const StageCard = ({ stage, persona }: Props) => {
   const meta = stageMeta[stage];
   const info = stageCompanies[stage];
+  const artifact = stageArtifacts[stage];
   const copyKey = persona;
   const role = stageCopy[stage].role[copyKey];
   const problem = stageCopy[stage].problem[copyKey];
@@ -132,6 +139,23 @@ const StageCard = ({ stage, persona }: Props) => {
             <path className="sline" d={info.sparkline.line} pathLength={1} />
           </svg>
         )}
+
+        <div className="exp-artifact" role="group" aria-label={`${info.co} work artifacts`}>
+          <span className="exp-artifact-label">{artifact.label}</span>
+          <ul className="exp-artifact-tags">
+            {artifact.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+          <ol className="exp-artifact-flow" aria-label={`${info.co} workflow`}>
+            {artifact.workflow.map((step, index) => (
+              <li key={step}>
+                {index > 0 && <span aria-hidden="true">→</span>}
+                {step}
+              </li>
+            ))}
+          </ol>
+        </div>
 
         <details className="exp-details">
           <summary>The problem, what I ran, what moved</summary>

@@ -232,6 +232,38 @@ export type Metric = {
   count?: { target: number; prefix?: string; suffix?: string };
 };
 
+// Concise work summaries from the existing case studies, not new performance claims.
+export const stageArtifacts: Record<
+  StageId,
+  { label: string; tags: string[]; workflow: string[] }
+> = {
+  acquire: {
+    label: "Markets & channels",
+    tags: ["India · USA · Germany", "Google & Facebook Ads", "Off-page SEO"],
+    workflow: ["Market research", "Campaigns", "Iteration"],
+  },
+  activate: {
+    label: "Activation playbook",
+    tags: ["Customer journeys", "SOPs & call scripts", "AI outreach"],
+    workflow: ["Approval (AIP)", "Onboarding", "Disbursal"],
+  },
+  engage: {
+    label: "CRM channel mix",
+    tags: ["WhatsApp", "RCS", "SMS", "Push", "In-app"],
+    workflow: ["Unified events", "A/B tests", "NLP chatbot in CDP"],
+  },
+  retain: {
+    label: "Personalized journeys",
+    tags: ["Behavior segments", "Multilingual WhatsApp", "Top-SKU messaging"],
+    workflow: ["User behavior", "Relevant message", "Repeat order"],
+  },
+  monetize: {
+    label: "Monetization surfaces",
+    tags: ["Push · WhatsApp · SMS", "In-app brand page", "Brand partnerships"],
+    workflow: ["Monetization charter", "Personalized journeys", "Revenue"],
+  },
+};
+
 export const stageCompanies: Record<
   StageId,
   {
