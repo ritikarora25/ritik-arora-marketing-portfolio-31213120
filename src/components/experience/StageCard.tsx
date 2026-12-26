@@ -75,14 +75,10 @@ const StageCard = ({ stage, persona }: Props) => {
 
   return (
     <div className={`stage-block ${revealed ? "node-active" : ""}`} id={stage} ref={blockRef}>
-      <div className="stage-node">{meta.num}</div>
       <div className="stage-head">
         <span className="stage-eyebrow">
           <b>{meta.num}</b> · {meta.label}
         </span>
-        <div className="stage-bar">
-          <div className="stage-bar-fill" style={{ width: revealed ? meta.barWidth : "0%" }} />
-        </div>
         <span className={`relevant-tag ${showRelevant ? "show" : ""}`}>Most relevant</span>
       </div>
 
@@ -127,19 +123,6 @@ const StageCard = ({ stage, persona }: Props) => {
           ))}
         </div>
 
-        {info.sparkline && (
-          <svg className="spark" viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id={`sg-${stage}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#3D3FE0" />
-                <stop offset="100%" stopColor="#3D3FE0" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path className="sarea" d={info.sparkline.area} style={{ fill: `url(#sg-${stage})` }} />
-            <path className="sline" d={info.sparkline.line} pathLength={1} />
-          </svg>
-        )}
-
         <div className="exp-artifact" role="group" aria-label={`${info.co} work artifacts`}>
           <span className="exp-artifact-label">{artifact.label}</span>
           <ul className="exp-artifact-tags">
@@ -157,8 +140,7 @@ const StageCard = ({ stage, persona }: Props) => {
           </ol>
         </div>
 
-        <details className="exp-details">
-          <summary>The problem, what I ran, what moved</summary>
+        <div className="exp-details" role="group" aria-label={`${info.co} case study`}>
           <div className="cai">
             <div>
               <b>The problem</b>
@@ -173,7 +155,7 @@ const StageCard = ({ stage, persona }: Props) => {
               <span>{moved}</span>
             </div>
           </div>
-        </details>
+        </div>
       </article>
     </div>
   );

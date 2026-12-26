@@ -50,3 +50,9 @@
 - [x] Align the heading and search snippet with customer retention rate queries.
 - [x] Add matching measurement/projection periods and actionable result guidance.
 - [x] Verify desktop/mobile interactions, clipboard, metadata and tests.
+
+## Homepage cleanup
+
+- [x] Remove arbitrary charts, duplicate impact strip, bottom intro controls and instructional paragraphs.
+- [x] Show every case study openly and make About text readable without letter-by-letter scrolling.
+- [x] Verify desktop/mobile layout, persona switching, stage navigation, intro skip and tests.
