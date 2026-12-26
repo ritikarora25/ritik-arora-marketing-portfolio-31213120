@@ -4,14 +4,6 @@ const certs = [
   { t: "The AI Sprint 2025", issuer: "HelloPM · Aug 2025" },
   { t: "CleverTap Certification", issuer: "CleverTap · Nov 2023" },
   { t: "Product Analytics (PAC)™", issuer: "Product School · Jul 2022" },
-  { t: "Business Marketing Brand Kit", issuer: "Coursera · Dec 2022" },
-  { t: "Google Ads", issuer: "Coursera · Apr 2021" },
-];
-
-const langs = [
-  { name: "English", level: "Professional working" },
-  { name: "Hindi", level: "Professional working" },
-  { name: "Punjabi", level: "Limited working" },
 ];
 
 const rise = {
@@ -77,7 +69,7 @@ const PortfolioEducation = () => (
         </motion.div>
 
         <motion.div className="edu-col" variants={rise}>
-          <h3>Recognition & Languages</h3>
+          <h3>Recognition</h3>
           <motion.div
             className="award"
             whileHover={{ y: -3 }}
@@ -89,12 +81,6 @@ const PortfolioEducation = () => (
               the first 6 months.
             </div>
           </motion.div>
-          {langs.map((l) => (
-            <div className="lang-row" key={l.name}>
-              <span>{l.name}</span>
-              <span>{l.level}</span>
-            </div>
-          ))}
         </motion.div>
       </motion.div>
     </section>

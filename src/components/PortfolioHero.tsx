@@ -21,35 +21,7 @@ interface Props {
 
 const PortfolioHero = ({ persona, setPersona }: Props) => {
   const [activeStage, setActiveStage] = useState<string>("");
-  const [proof, setProof] = useState("");
-  const [proofDone, setProofDone] = useState(false);
   const h1Ref = useRef<HTMLHeadingElement>(null);
-
-  // Typewriter proof line
-  useEffect(() => {
-    const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (rm) {
-      setProof(PROOF_TEXT);
-      setProofDone(true);
-      return;
-    }
-    let i = 0;
-    const start = Date.now();
-    let raf = 0;
-    const tick = () => {
-      const elapsed = Date.now() - start;
-      if (elapsed < 1000) {
-        raf = requestAnimationFrame(tick);
-        return;
-      }
-      setProof(PROOF_TEXT.slice(0, i));
-      i++;
-      if (i <= PROOF_TEXT.length) raf = requestAnimationFrame(tick);
-      else setProofDone(true);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, []);
 
   // Scroll-spy for funnel nav
   useEffect(() => {
@@ -126,11 +98,7 @@ const PortfolioHero = ({ persona, setPersona }: Props) => {
             </button>
           </div>
 
-          <div className="proof-box">
-            <span className="sr-only">{PROOF_TEXT}</span>
-            <span aria-hidden="true">{proof}</span>
-            <span className={`cursor ${proofDone ? "blink" : ""}`} />
-          </div>
+          <div className="proof-box">{PROOF_TEXT}</div>
 
           <div className="hero-cta">
             <span className="hero-cta-label">Hiring?</span>
@@ -147,17 +115,6 @@ const PortfolioHero = ({ persona, setPersona }: Props) => {
               href="mailto:ritikchuchra1@gmail.com?subject=15-min%20chat"
             >
               Book a 15-min chat
-            </a>
-          </div>
-
-          <div className="hero-meta">
-            <a href="mailto:ritikchuchra1@gmail.com">ritikchuchra1@gmail.com</a>
-            <a
-              href="https://www.linkedin.com/in/ritikarora25/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn ↗
             </a>
           </div>
         </div>

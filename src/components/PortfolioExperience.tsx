@@ -14,7 +14,6 @@ const PortfolioExperience = ({ persona }: Props) => {
     <section id="journey" className="wrap psection">
       <div className="section-head">
         <h2>The funnel, worked stage by stage</h2>
-        <span className="section-tag">Five roles, five stages</span>
       </div>
       <div className="journey-flow" id="journeyFlow">
         <StupaSportCard persona={persona} />

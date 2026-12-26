@@ -56,3 +56,8 @@
 - [x] Remove arbitrary charts, duplicate impact strip, bottom intro controls and instructional paragraphs.
 - [x] Show every case study openly and make About text readable without letter-by-letter scrolling.
 - [x] Verify desktop/mobile layout, persona switching, stage navigation, intro skip and tests.
+
+## Homepage refinement
+
+- [ ] Remove redundant contact links, workflow arrows, section commentary, language rows and early Coursera certificates; condense About and show static proof while preserving onboarding.
+- [ ] Verify desktop/mobile, onboarding, persona controls and tests.

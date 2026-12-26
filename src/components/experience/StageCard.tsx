@@ -130,14 +130,6 @@ const StageCard = ({ stage, persona }: Props) => {
               <li key={tag}>{tag}</li>
             ))}
           </ul>
-          <ol className="exp-artifact-flow" aria-label={`${info.co} workflow`}>
-            {artifact.workflow.map((step, index) => (
-              <li key={step}>
-                {index > 0 && <span aria-hidden="true">→</span>}
-                {step}
-              </li>
-            ))}
-          </ol>
         </div>
 
         <div className="exp-details" role="group" aria-label={`${info.co} case study`}>

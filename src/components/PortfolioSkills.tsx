@@ -30,7 +30,6 @@ const PortfolioSkills = () => (
     <section id="toolkit" className="wrap psection">
       <div className="section-head">
         <h2>Toolkit</h2>
-        <span className="section-tag">What runs underneath</span>
       </div>
       {groups.map((g) => (
         <div className="toolkit-group" key={g.title}>
