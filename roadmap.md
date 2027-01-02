@@ -59,5 +59,5 @@
 
 ## Homepage refinement
 
-- [ ] Remove redundant contact links, workflow arrows, section commentary, language rows and early Coursera certificates; condense About and show static proof while preserving onboarding.
-- [ ] Verify desktop/mobile, onboarding, persona controls and tests.
+- [x] Remove redundant contact links, workflow arrows, section commentary, language rows and early Coursera certificates; condense About and show static proof while preserving onboarding.
+- [x] Verify desktop/mobile, onboarding, persona controls and tests.
